@@ -1,14 +1,33 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import HeroSpotlight from '../components/HeroSpotlight'
 import B3 from '../src/assets/B3.webp'
 import B2 from '../src/assets/BOTTLE2.webp'
 import B1 from '../src/assets/BOOTLE1.webp'
-
+import {ChevronLeft, ChevronRight} from 'lucide-react'
 import './Home.css'
 import Pics from '../components/Pics'
 import Product from '../components/Product'
 
 function Home() {
+  const boxRef = useRef(null)
+ const scroll = () => {
+  if (boxRef.current) {
+    boxRef.current.scrollBy({
+      left: 300, // Pixels to scroll per click
+      behavior: 'smooth'
+    });
+  }
+};
+const scrollle = () =>{
+    if (boxRef.current) {
+    boxRef.current.scrollBy({
+      left: -300, // Pixels to scroll per click
+      behavior: 'smooth'
+    });
+  }
+
+}
+
   const pics = [
     {
       id: 1,
@@ -52,9 +71,23 @@ function Home() {
         </div>
 
          <div className='new'>
+          <div className='forflex'>
+            <span>
           <h4 className='h4arr'>New Arrivals</h4>
           <p className='arr'>The most recent addition to the shop</p>
-          <div className="productParent">
+          </span>
+          <span className='flex gap-1 '>
+            <span className='box'>
+             <ChevronLeft size={15} onClick={scrollle}/>
+             </span>
+             <span className='box'>
+            <ChevronRight size={15} onClick={scroll}/>
+            </span>
+           
+           
+          </span>
+          </div>
+          <div className="productParent" ref={boxRef}>
             <Product />
               <Product />
                 <Product />

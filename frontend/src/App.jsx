@@ -6,6 +6,7 @@ import Home from '../pages/Home'
 import ShopFooter from '../components/ShopFooter'
 import PrivacyPolicy from '../pages/Privacy'
 import Terms from '../pages/Terms'
+import TravelShop from '../pages/TravelShop'
 
 const App = () => {
   
@@ -15,6 +16,7 @@ const App = () => {
    <Routes>
     <Route path='/' element={<Home />} />
     <Route path='/policies/privacy' element={<PrivacyPolicy />} />
+    <Route path='/travel' element={<TravelShop />} />
     <Route path='/policies/termsandconditions' element={<Terms />} />
     
 

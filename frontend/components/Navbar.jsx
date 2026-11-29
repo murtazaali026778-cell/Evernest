@@ -1,6 +1,7 @@
 import './Navbar.css';
 import { useState } from 'react';
 import logo from '../src/assets/logo.png';
+import { Link } from 'react-router-dom';
 import { Menu, Search, X } from 'lucide-react';
 
 const Navbar = () => {
@@ -42,7 +43,7 @@ const Navbar = () => {
 
         
         <div className="innernavdiv nav-center">
-          <a href="#home">Home</a>
+          <Link to='/'>Home</Link>
           <a href="#shop">Shop</a>
           <a href="#about">About</a>
           <a href="#contact">Contact</a>

@@ -33,19 +33,22 @@ const scrollle = () =>{
       id: 1,
       img: B1,
       title: 'Thermal Flasks',
-      alt: 'Stainless steel thermal flasks with carry straps'
+      alt: 'Stainless steel thermal flasks with carry straps',
+      link:'/thermal-flasks'
     },
     {
       id: 2,
       img: B2,
       title: 'Tumbler Mugs',
-      alt: 'Insulated pastel tumbler mug with handle and straw'
+      alt: 'Insulated pastel tumbler mug with handle and straw',
+      link:'/Tumblers'
     },
     {
       id: 3,
       img: B3,
       title: 'Travel Bottles',
-      alt: 'Portable yellow stainless steel travel bottle with rope strap'
+      alt: 'Portable yellow stainless steel travel bottle with rope strap',
+      link:'/travel'
     }
   ]
 
@@ -61,6 +64,7 @@ const scrollle = () =>{
           {pics.map((e) => {
             return (
               <Pics
+              link={e.link}
                 key={e.id}
                 img={e.img}
                 title={e.title}

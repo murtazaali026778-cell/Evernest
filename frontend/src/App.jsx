@@ -7,6 +7,8 @@ import ShopFooter from '../components/ShopFooter'
 import PrivacyPolicy from '../pages/Privacy'
 import Terms from '../pages/Terms'
 import TravelShop from '../pages/TravelShop'
+import Flasks from '../pages/Flasks'
+import Tumblers from '../pages/Tumblers'
 
 const App = () => {
   
@@ -17,6 +19,8 @@ const App = () => {
     <Route path='/' element={<Home />} />
     <Route path='/policies/privacy' element={<PrivacyPolicy />} />
     <Route path='/travel' element={<TravelShop />} />
+    <Route path='/thermal-flasks' element={<Flasks />} />
+    <Route path='/Tumblers' element={<Tumblers />} />
     <Route path='/policies/termsandconditions' element={<Terms />} />
     
 

@@ -4,7 +4,7 @@ const Product = () => {
   return (
     <div className='mainproduct'>
       <div className="wrapperProduct">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXlkSXitX7IYbXSvGXIYuxW4SnhORL072yEdKAdYqKSLDSw1g3ZCRIggyH&s=10" alt="image" />
+      <img src="https://images.unsplash.com/photo-1589365278144-c9e705f843ba?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="image" />
       </div>
 
       <div className='texts'>

@@ -5,7 +5,7 @@ const ShopPage = ({ page, Products }) => {
   const Act = (e) => {
     setPTR(e);
   };
-  const [PTR, setPTR] = useState("");
+  const [PTR, setPTR] = useState("new");
   useEffect(() => {
     window.scrollTo({
       top: 0,

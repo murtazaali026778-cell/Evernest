@@ -1,0 +1,71 @@
+.containerNotify {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px; /* Prevents text from touching the button on small screens */
+  background-color: rgb(240, 231, 231);
+  width: 320px;
+  max-width: calc(100vw - 30px); /* Ensures safe margins on all screen sizes */
+  padding: 15px;
+  font-size: 0.9rem;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  box-sizing: border-box; /* Keeps padding inside the width */
+  animation: slideFadeIn 0.5s ease-out forwards;
+}
+
+.view {
+  background-color: black;
+  padding: 6px 12px;
+  border-radius: 4px;
+  color: wheat;
+  cursor: pointer;
+  border: none;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  flex-shrink: 0; /* Prevents the button from squishing on narrow screens */
+}
+
+.view:hover {
+  background-color: #333;
+}
+
+/* Desktop Animation */
+@keyframes slideFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Animation (Preserves horizontal centering) */
+@keyframes slideFadeInMobile {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Responsive Media Query for Small Screens */
+@media (max-width: 480px) {
+  .containerNotify {
+    width: calc(100vw - 30px); /* 15px margin on both left and right */
+    left: 50%;
+    right: auto;
+    bottom: 15px;
+    transform: translateX(-50%); /* True horizontal centering */
+    animation: slideFadeInMobile 0.5s ease-out forwards;
+  }
+}

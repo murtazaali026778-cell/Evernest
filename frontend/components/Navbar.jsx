@@ -7,6 +7,8 @@ import { Menu, Search, X } from 'lucide-react';
 const Navbar = () => {
   const [open, setopen] = useState(false)
   const toggle = () => setopen((pre) =>!pre)
+
+  
   return (
     <header className="header">
       {open && <div className='overlay' >
@@ -46,6 +48,7 @@ const Navbar = () => {
           <Link to='/'>Home</Link>
           <a href="#shop">Shop</a>
           <a href="#about">About</a>
+           <a href="#contact">Cart</a>
           <a href="#contact">Contact</a>
         </div>
 

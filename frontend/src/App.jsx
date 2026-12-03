@@ -9,6 +9,7 @@ import Terms from '../pages/Terms'
 import TravelShop from '../pages/TravelShop'
 import Flasks from '../pages/Flasks'
 import Tumblers from '../pages/Tumblers'
+import Bought from '../pages/Bought'
 
 const App = () => {
   
@@ -22,7 +23,7 @@ const App = () => {
     <Route path='/thermal-flasks' element={<Flasks />} />
     <Route path='/Tumblers' element={<Tumblers />} />
     <Route path='/policies/termsandconditions' element={<Terms />} />
-    
+    <Route path='/product/:id' element={<Bought />} />
 
 
    </Routes>

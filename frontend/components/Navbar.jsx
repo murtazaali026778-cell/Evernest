@@ -46,10 +46,10 @@ const Navbar = () => {
         
         <div className="innernavdiv nav-center">
           <Link to='/'>Home</Link>
-          <a href="#shop">Shop</a>
+        <Link to='/shop'>Shop</Link>
           <a href="#about">About</a>
-           <a href="#contact">Cart</a>
-          <a href="#contact">Contact</a>
+          <Link to={'/contact'} > Contact</Link>
+          <a href="#contact"></a>
         </div>
 
         <div className="innernavdiv nav-right">

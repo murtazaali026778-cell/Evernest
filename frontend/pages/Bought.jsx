@@ -8,7 +8,7 @@ import {
   RotateCcw,
   MessageCircle,
 } from 'lucide-react';
-import {  useNavigate } from 'react-router-dom';
+import {  Link } from 'react-router-dom';
 import './Bought.css';
 import { useParams } from 'react-router-dom';
 import NotificationPro from '../components/Notification';
@@ -19,7 +19,7 @@ const Bought = () => {
   const [Open, setOpen] = useState(false )
   const {id} = useParams()
 
-  const navigate = useNavigate()
+
 
   const data = {
     Name:"Premium Stewel Water Bottle",
@@ -128,9 +128,11 @@ const Bought = () => {
               </div>
 
               {/* Buy It Now Button */}
+              <Link to={`/checkout/${id}`}>
               <button type="button" className="buy-now-btn">
                 Buy it now
               </button>
+              </Link>
 
               {/* Trust Badges Grid Mapped Dynamically */}
               <div className="badges-grid">

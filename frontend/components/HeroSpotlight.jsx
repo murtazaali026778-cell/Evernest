@@ -1,7 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import './HeroSpotlight.css';
 
-const slides = [
+
+
+
+
+export default function HeroSpotlight() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const slides = [
   {
     id: 1,
     tag: 'SPOTLIGHT · HYDROFLOW',
@@ -34,9 +40,6 @@ const slides = [
   }
 ];
 
-export default function HeroSpotlight() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
@@ -45,7 +48,6 @@ export default function HeroSpotlight() {
     setCurrentIndex((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
   };
 
-  
   useEffect(() => {
     const timer = setInterval(nextSlide, 6000);
     return () => clearInterval(timer);
@@ -53,10 +55,11 @@ export default function HeroSpotlight() {
 
   const currentSlide = slides[currentIndex];
 
-  return (
+ return (
     <section className="hero-spotlight">
       
-      <div className="hero-image-wrapper">
+      {/* Yahan 'key={currentIndex}' lagane se image change par animation dobara chalegi */}
+      <div className="hero-image-wrapper animate-fade-in" key={`img-${currentIndex}`}>
         <img
           src={currentSlide.image}
           alt={currentSlide.alt}
@@ -67,7 +70,7 @@ export default function HeroSpotlight() {
 
       {/* Main Content Container */}
       <div className="hero-content-container">
-        <div className="hero-text-block">
+        <div className="hero-text-block animate-fade-in" key={`text-${currentIndex}`}>
           <div className="hero-eyebrow">
             <span className="eyebrow-line"></span>
             <span className="eyebrow-text">{currentSlide.tag}</span>
@@ -82,23 +85,10 @@ export default function HeroSpotlight() {
           </div>
         </div>
 
-        {/* Bottom Controls: Arrows & Pagination Dots */}
         <div className="hero-controls">
           <div className="hero-arrows">
-            <button
-              onClick={prevSlide}
-              aria-label="Previous slide"
-              className="arrow-btn"
-            >
-              &#8249;
-            </button>
-            <button
-              onClick={nextSlide}
-              aria-label="Next slide"
-              className="arrow-btn"
-            >
-              &#8250;
-            </button>
+            <button onClick={prevSlide} aria-label="Previous slide" className="arrow-btn">&#8249;</button>
+            <button onClick={nextSlide} aria-label="Next slide" className="arrow-btn">&#8250;</button>
           </div>
 
           <div className="hero-indicators">
@@ -107,9 +97,7 @@ export default function HeroSpotlight() {
                 key={slide.id}
                 onClick={() => setCurrentIndex(index)}
                 aria-label={`Go to slide ${index + 1}`}
-                className={`indicator-bar ${
-                  index === currentIndex ? 'active' : ''
-                }`}
+                className={`indicator-bar ${index === currentIndex ? 'active' : ''}`}
               />
             ))}
           </div>
@@ -118,3 +106,10 @@ export default function HeroSpotlight() {
     </section>
   );
 }
+
+
+
+
+
+
+

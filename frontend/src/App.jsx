@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import Navbar from '../components/Navbar'
 import HeroSpotlight from '../components/HeroSpotlight'
-import {Routes,Route}  from 'react-router-dom'
+import {Routes,Route, Outlet}  from 'react-router-dom'
 import Home from '../pages/Home'
 import ShopFooter from '../components/ShopFooter'
 import PrivacyPolicy from '../pages/Privacy'
@@ -15,13 +15,25 @@ import Contact from '../pages/Contacr'
 import AllProduct from '../pages/AllProduct'
 import Order from '../pages/Order'
 import AboutSection from '../pages/About'
+import NotFound from '../pages/NotFound'
 
+
+const Layout = () =>{
+  return(
+    <>
+    <Navbar />
+    <Outlet />
+    <ShopFooter />
+    </>
+  )
+}
 const App = () => {
   
   return (
    <>
-   <Navbar />
+  
    <Routes>
+    <Route element={<Layout />} >
     <Route path='/' element={<Home />} />
     <Route path='/policies/privacy' element={<PrivacyPolicy />} />
     <Route path='/travel' element={<TravelShop />} />
@@ -34,10 +46,12 @@ const App = () => {
     <Route path='/shop' element={<AllProduct />} />
    <Route path='/order/:item' element={<Order />} />
    <Route path='/about' element={<AboutSection />} />
+   </Route>
     
+    <Route path='*' element={<NotFound />} />
 
    </Routes>
-   <ShopFooter />
+   
    </>
   )
 }

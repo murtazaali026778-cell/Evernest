@@ -2,7 +2,7 @@ import './Navbar.css';
 import { useState } from 'react';
 import logo from '../src/assets/logo.png';
 import { Link } from 'react-router-dom';
-import { Menu, Search, X } from 'lucide-react';
+import { Menu, Search, ShoppingCart, X } from 'lucide-react';
 
 const Navbar = () => {
   const [open, setopen] = useState(false)
@@ -36,10 +36,16 @@ const Navbar = () => {
         
         </div>}
       <nav className="navbar">
-        {/* Left: Menu & Search */}
+        
          <div className="innernavdiv nav-left">
+          <button className="icon-btn" aria-label="Menu" onClick={toggle}>
+            <Menu size={20} strokeWidth={2.5} />
+          </button>
+          <div className='flex'>
           <img src={logo} alt="Evernest Logo" className="nav-logo" />
           <h1 className="nav-title">EVERNEST</h1>
+          </div>
+           
         </div>
        
 
@@ -47,21 +53,25 @@ const Navbar = () => {
         <div className="innernavdiv nav-center">
           <Link to='/'>Home</Link>
         <Link to='/shop'>Shop</Link>
-          <a href="#about">About</a>
+          <Link to="/about">About</Link>
           <Link to={'/contact'} > Contact</Link>
-          <a href="#contact"></a>
+       
         </div>
 
         <div className="innernavdiv nav-right">
-          <button className="icon-btn" aria-label="Menu" onClick={toggle}>
-            <Menu size={20} strokeWidth={2.5} />
-          </button>
+         
           <button className="icon-btn" aria-label="Search">
             <Search size={20} strokeWidth={2.5} />
+          </button>
+            <button className="icon-btn" aria-label="Search">
+            <ShoppingCart size={20} strokeWidth={2.5} />
           </button>
         </div>
        
       </nav>
+
+
+      
     </header>
   );
 };

@@ -36,7 +36,7 @@ const Bought = () => {
     });
   }, []);
   const addCart = () =>{
-    localStorage.setItem('data',JSON.stringify(data))
+    
     setOpen(true)
     setTimeout(()=>{
       setOpen(false)

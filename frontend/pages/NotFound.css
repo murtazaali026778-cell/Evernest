@@ -1,0 +1,113 @@
+
+.notfound-page {
+  min-height: 100vh;
+  width: 100%;
+  background: #fbfaf6;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 100px 20px 40px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.notfound-content {
+  max-width: 550px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.notfound-label {
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  font-weight: 600;
+  color: #777;
+  margin-bottom: 15px;
+}
+
+.notfound-number {
+  font-size: clamp(110px, 22vw, 190px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -12px;
+  color: #252525;
+}
+
+.notfound-divider {
+  width: 55px;
+  height: 2px;
+  background: #252525;
+  margin: 28px 0;
+}
+
+.notfound-content h2 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 500;
+  color: #252525;
+  margin-bottom: 14px;
+}
+
+.notfound-content p {
+  max-width: 380px;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.notfound-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  padding: 15px 25px;
+  background: #252525;
+  color: white;
+
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  border: 1px solid #252525;
+  transition: all 0.3s ease;
+}
+
+.notfound-btn:hover {
+  background: transparent;
+  color: #252525;
+}
+
+.notfound-arrow {
+  transform: rotate(180deg);
+  transition: transform 0.3s ease;
+}
+
+.notfound-btn:hover .notfound-arrow {
+  transform: translateX(4px) rotate(180deg);
+}
+
+.notfound-footer {
+  margin-top: 65px;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: #999;
+}
+
+@media (max-width: 480px) {
+  .notfound-number {
+    letter-spacing: -7px;
+  }
+
+  .notfound-content p {
+    font-size: 0.88rem;
+  }
+
+  .notfound-footer {
+    margin-top: 45px;
+  }
+}

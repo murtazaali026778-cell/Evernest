@@ -16,6 +16,7 @@ import AllProduct from '../pages/AllProduct'
 import Order from '../pages/Order'
 import AboutSection from '../pages/About'
 import NotFound from '../pages/NotFound'
+import Cart from '../pages/Cart'
 
 
 const Layout = () =>{
@@ -46,6 +47,7 @@ const App = () => {
     <Route path='/shop' element={<AllProduct />} />
    <Route path='/order/:item' element={<Order />} />
    <Route path='/about' element={<AboutSection />} />
+   <Route path='/cart' element={<Cart />} />
    </Route>
     
     <Route path='*' element={<NotFound />} />

@@ -1,0 +1,132 @@
+.Cart{
+ font-family: Geist, "Geist Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+font-size: 33px;
+font-weight: 600;
+margin-top: 70px;
+line-height: 40px;
+padding: 10px;
+letter-spacing: -0.5px;
+color: #0d182d;
+}
+.cart-item {
+  margin-top: 70px;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid #e6e2da;
+  border-bottom: 1px solid #e6e2da;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #faf6f0;
+  color: #0b192c;
+}
+
+.cart-item-image-wrapper {
+  width: 112px;
+  height: 112px;
+  background-color: #e4e5e7;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.cart-item-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cart-item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.cart-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cart-item-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #0b192c;
+  line-height: 1.4;
+}
+
+.cart-item-remove {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+}
+
+.cart-item-remove:hover {
+  color: #0b192c;
+}
+
+.cart-item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.quantity-selector {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #e5e0d8;
+  border-radius: 6px;
+  background-color: transparent;
+  overflow: hidden;
+}
+
+.qty-btn {
+  width: 36px;
+  height: 34px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qty-minus {
+  color: #b0b3b8;
+}
+
+.qty-plus {
+  color: #0b192c;
+}
+
+.qty-value {
+  min-width: 44px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid #e5e0d8;
+  border-right: 1px solid #e5e0d8;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0b192c;
+}
+
+.cart-item-price {
+  font-size: 15px;
+  font-weight: 500;
+  color: #0b192c;
+}

@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import './Checkout.css';
 import { Link, useParams } from 'react-router-dom';
 import Summary from '../components/Summary';
+import EmptyCart from '../components/EmptyCart';
 
 export default function Checkout() {
 
@@ -25,13 +26,7 @@ export default function Checkout() {
  
   if(!checkout) {
     return (
-    <div className="empty-cart-wrapper">
-      <div className="empty-cart-container">
-        <h2 className="empty-cart-title">There is nothing to check out</h2>
-        <p className="empty-cart-subtitle">Your cart is empty.</p>
-        <button className="empty-cart-button">Start shopping</button>
-      </div>
-    </div>
+    <EmptyCart />
   );
 }
 

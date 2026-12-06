@@ -17,6 +17,7 @@ import NotificationPro from '../components/Notification';
 const Bought = () => {
   const [Count, setCount] = useState(1);
   const [Open, setOpen] = useState(false )
+
   const {id} = useParams()
 
 
@@ -35,14 +36,26 @@ const Bought = () => {
       behavior: 'instant',
     });
   }, []);
-  const addCart = () =>{
-    
-    setOpen(true)
-    setTimeout(()=>{
-      setOpen(false)
-    },3000)
-   
+ const addCart = () => {
+  // 1. Parse the JSON string from localStorage, or default to an empty array
+  const existingCart = localStorage.getItem('Cart');
+  const Cart = existingCart ? JSON.parse(existingCart) : [];
+
+ 
+  if (Array.isArray(Cart)) {
+    Cart.push({ ObjectID: id });
   }
+
+
+  localStorage.setItem('Cart', JSON.stringify(Cart));
+
+  
+  setOpen(true);
+  setTimeout(() => {
+    setOpen(false);
+  }, 3000);
+};
+
   const trustBadges = [
     {
       id: 'cod',

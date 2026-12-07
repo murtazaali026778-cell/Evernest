@@ -1,0 +1,15 @@
+import { app } from "./server.js";
+import { db } from "./src/db/connect.db.js";
+
+
+
+let Port = process.env.PORT
+db().then(()=>{
+  app.listen(Port,()=>{
+  console.log(`Server is listening on Port ${Port}`);
+  
+})
+})
+
+
+

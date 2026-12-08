@@ -10,6 +10,9 @@ db().then(()=>{
   
 })
 })
+import { router } from "./src/routes/image.route.js";
+
+app.use(router)
 
 
 

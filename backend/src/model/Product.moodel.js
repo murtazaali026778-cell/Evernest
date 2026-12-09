@@ -1,5 +1,6 @@
 import mongoose, { Schema } from 'mongoose'
 
+
 const ProductScheema = new Schema({
   name:{
     type:String,
@@ -24,6 +25,8 @@ const ProductScheema = new Schema({
   IsNewArrival:{
     type:Boolean,
     default:false
+  },PublicPicId:{
+    type:String
   }
 })
 

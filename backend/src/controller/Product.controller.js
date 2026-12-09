@@ -1,7 +1,7 @@
 import { asyncHandler } from "../utils/AsyncHandler.js";
 import { v2 as cloudinary } from "cloudinary";
 import { ProductModel } from "../model/Product.moodel.js";
-
+import fs from 'fs'
 const AddProduct = asyncHandler(async (req, res) => {
   const { name, type, price, IsNewArrival } = req.body;
   const pic = req.file.path;
@@ -21,7 +21,9 @@ const AddProduct = asyncHandler(async (req, res) => {
     });
   }
   const Pic = await cloudinary.uploader.upload(pic);
+  fs.unlinkSync(pic)
   const Link = Pic.secure_url;
+  const PublicPicId = Pic.public_id;
 
   const IsPresentPic = await ProductModel.findOne({ pic: Link });
 
@@ -36,6 +38,7 @@ const AddProduct = asyncHandler(async (req, res) => {
     type,
     id:Date.now(),
     price,
+    PublicPicId,
     IsNewArrival,
     pic: Link,
   });
@@ -82,34 +85,73 @@ const ReadProduct = asyncHandler(async (req, res) => {
 
 
 const updateData = asyncHandler(async(req,res)=>{
-  const {id}  = req.param
+  const UpdatedFields = {}
+  const {id}  = req.params
    const { name, type, price, IsNewArrival } = req.body;
+   if(name) UpdatedFields.name = name
+   if(type) UpdatedFields.type = type
+   if(price) UpdatedFields.price = price
+   if(IsNewArrival) UpdatedFields.IsNewArrival = IsNewArrival
   const {image} = req.file
-
-    const Image = await cloudinary.uploader.upload(image.path)
-    let newURL = Image.secure_url
-
-   const Product = ProductModel.findOneAndUpdate({id},
-   { $set:{
-      name,
-      type,
-      price,
-      IsNewArrival,
-      newURL
-    }}
+   let PublicPicId;
+   
+    if(image){
+      const product = await ProductModel.findOne({id})
+      await cloudinary.uploader.destroy(product.PublicPicId)
+      cloudinary.uploader.destroy
+    const Image = await cloudinary.uploader.upload(image?.path)
+    UpdatedFields.pic = Image
+     newURL = Image?.secure_url
+     PublicPicId = Image?.public_id
+     UpdatedFields.PublicPicId = PublicPicId
+    fs.unlinkSync(image.path)
+  }
+   const Product = await ProductModel.findOneAndUpdate({id},
+   { $set:UpdatedFields}
    );
+   
 
    if(!Product){
     res.status(404).json({
       success:false,
-      message:"Picture not founf"
+      message:"Data not found"
     })
    }
 
 
-
-  
+   return res.status(200).json({
+    message:"Updated Successfully",
+    Product,
+    success:true
+   })
 })
 
 
-export { AddProduct };
+
+const DeleteData = asyncHandler(async(req,res)=>{
+  const {id} = req.params
+
+
+  let Product = await ProductModel.findOneAndDelete({id})
+  if (Product.PublicPicId) {
+     await cloudinary.uploader.destroy(Product.PublicPicId)
+  }
+ 
+  if (!Product) {
+    return res.status(404).json({
+      message:"ProductNotFound",
+      success:false
+    })
+  }
+
+
+  return res.status(200).json({
+    message:"Product Deleted Successfully",
+    success:true
+  })
+})
+
+
+
+
+export { AddProduct,ReadProduct,updateData,DeleteData };

@@ -2,7 +2,10 @@ import mongoose from "mongoose";
 import { databaseName } from "../../Constant.js";
 const db = async() =>{
 try {
-  await mongoose.connect(`${process.env.DB_STRING}/${databaseName}`)
+  await mongoose.connect(process.env.DB_STRING, {
+  dbName: databaseName
+});
+
   console.log(`Connected successfullty`);
   
 } catch (error) {

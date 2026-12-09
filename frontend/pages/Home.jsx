@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useRef,useEffect } from 'react'
 import HeroSpotlight from '../components/HeroSpotlight'
 import B3 from '../src/assets/B3.webp'
 import B2 from '../src/assets/BOTTLE2.webp'
@@ -27,7 +27,13 @@ const scrollle = () =>{
   }
 
 }
-
+ useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
+  }, []);
 const waterBottles = [
   {
     id: 1,

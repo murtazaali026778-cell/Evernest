@@ -10,6 +10,9 @@ db().then(()=>{
   
 })
 })
+import { router } from "./src/routes/Router.route.js";
+
+app.use('/api/v1',router)
 
 
 

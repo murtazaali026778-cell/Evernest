@@ -1,7 +1,20 @@
 
+import { useRef } from 'react';
 import './Contact.css';
+import emailjs from '@emailjs/browser'
 
 const Contact = () => {
+
+  const form = useRef()
+
+  const sendEmail = (e) =>{
+    e.preventDefault()
+    emailjs.sendForm('MTJS','template_99f9wuj',form.current,'3OD09E1Hx_OemKsEW').then(()=>{
+      alert('Email submitted successfully')
+    }).catch((e)=>{
+      alert('Issued occured:',e)
+    })
+  }
   return (
     <div className="contact-container">
       <div className="contact-content-wrapper">
@@ -11,11 +24,11 @@ const Contact = () => {
             About a watch, an order, or something you cannot find. We read everything and reply within two working days.
           </p>
 
-          <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+          <form className="contact-form" ref={form} onSubmit={sendEmail}>
             <div className="form-row">
               <div className="form-group">
                 <label htmlFor="name">Your name</label>
-                <input type="text" id="name" />
+                <input type="text" id="name" name='name'/>
               </div>
               <div className="form-group">
                 <label htmlFor="email">Email address</label>
@@ -25,7 +38,7 @@ const Contact = () => {
 
             <div className="form-group full-width">
               <label htmlFor="message">Message</label>
-              <textarea id="message" placeholder="How can we help?"></textarea>
+              <textarea id="message" placeholder="How can we help?" name='message'></textarea>
             </div>
 
             <button type="submit" className="submit-btn">Send the message</button>

@@ -46,6 +46,10 @@ const Order = new mongoose.Schema({
   },
   price:{ type:Number},
   name:{ type:String},
+  Shipping:{
+    type:String,
+    default:'pending'
+  },
   Information:InformationSchema
   },{timestamps: true}
   

@@ -11,6 +11,7 @@ const Contact = () => {
     e.preventDefault()
     emailjs.sendForm('MTJS','template_99f9wuj',form.current,'3OD09E1Hx_OemKsEW').then(()=>{
       alert('Email submitted successfully')
+      form.current.reset()
     }).catch((e)=>{
       alert('Issued occured:',e)
     })

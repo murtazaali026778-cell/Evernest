@@ -33,7 +33,8 @@ if(!Product){
   Product,
   Information:StoreInformation,
   price:Product.price,
-  name:Product.name
+  name:Product.name,
+  Shipping:'pending',
  })
  
  
@@ -72,4 +73,57 @@ const ReadOrders = asyncHandler(async(req,res)=>{
 
 })
 
-export {Order,ReadOrders}
+
+
+let DeleteCompletedOrder = asyncHandler(async(req,res)=>{
+  const {_id} = req.params
+
+  const Order = OrderModel.findByIdAndDelete({
+    _id
+  })
+
+  if(!Order){
+    return res.status(400).json({
+      message:"Internal Server Error",
+      success:false
+    })
+  }
+
+  return res.status(200).json({
+    message:"Order Completed SuccessFully",
+    success:true
+  })
+
+})
+
+
+let CompleteOrder = asyncHandler(async(req,res)=>{
+  const [_id] = req.params
+  const {Shipping} = req.body
+
+  
+  if (!id) {
+    return res.status(400).json({
+      message:"Pl Provide Id",
+      success:false
+    })
+  }
+  const updateOrder = await OrderModel.findOneAndUpdate({
+    _id,
+  },{
+    $set:{Shipping}
+  })
+  if(!updateOrder){
+    return res.status(404).json({
+      message:"Product not Found",
+      success:false
+    })
+  }
+  return res.status(200).json({
+    message:"Order Updated Successfully",
+    success:true
+  })
+  
+})
+
+export {Order,ReadOrders,DeleteCompletedOrder,CompleteOrder}

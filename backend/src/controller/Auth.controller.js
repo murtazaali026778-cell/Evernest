@@ -117,18 +117,22 @@ const Refresh = asyncHandler(async(req,res)=>{
       message:"Your Cookies not  matched",
       success:false
     })
-    
-    const AccessToken = GenerateToken(email)
-    const RefreshToken = GenerateToken(email)
+   
 
-     if(!AccessToken || !RefreshToken) {
+  }
+
+   
+    const AccessToken = GenerateToken(email)
+    const refresh = GenerateToken(email)
+
+     if(!AccessToken || !refresh) {
        return res.status(500).json({
       message:"Internal Server Error",
       success:false
     })
     }
 
-      return res.cookie('RefreshToken', RefreshToken, {
+      return res.cookie('RefreshToken', refresh, {
     httpOnly: true,  
     secure: true,    
     sameSite: 'lax', 
@@ -138,8 +142,6 @@ const Refresh = asyncHandler(async(req,res)=>{
         AccessToken,
       
     })
-
-  }
 })
 
 

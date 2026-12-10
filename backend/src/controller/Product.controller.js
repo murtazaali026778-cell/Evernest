@@ -51,11 +51,12 @@ const AddProduct = asyncHandler(async (req, res) => {
 });
 
 const ReadProduct = asyncHandler(async (req, res) => {
-  const { type, id, IsNewArrival, search, all } = req.query ?? {};
+  const { type, id, IsNewArrival, search, all,limit,page } = req.query ?? {};
   let filter = {};
   let Product = {};
+  const skip = (Number(page)-1)*Number(limit)
   if (all === "true") {
-    Product = await ProductModel.find();
+    Product = await ProductModel.find().limit(Number(limit)).skip(skip);
     return res.status(200).json({
       message: "Here",
       Product,
@@ -67,7 +68,7 @@ const ReadProduct = asyncHandler(async (req, res) => {
    if (IsNewArrival == 'false' ) filter.IsNewArrival = false;
   if (type) filter.type = type;
 
- let  query =  ProductModel.find(filter);
+ let  query =  ProductModel.find(filter).limit(Number(limit)).skip(skip);
 
   if (search?.trim().toLowerCase() === "lowtohigh") {
      query = query.sort({price:1});
@@ -88,10 +89,10 @@ const updateData = asyncHandler(async(req,res)=>{
   const UpdatedFields = {}
   const {id}  = req.params
    const { name, type, price, IsNewArrival } = req.body;
-   if(name) UpdatedFields.name = name
-   if(type) UpdatedFields.type = type
-   if(price) UpdatedFields.price = price
-   if(IsNewArrival) UpdatedFields.IsNewArrival = IsNewArrival
+ 
+  for(const data in req.body){
+   if(data != undefined) UpdatedFields[data] = req.body[data] ;
+  }
   const {image} = req.file
    let PublicPicId;
    

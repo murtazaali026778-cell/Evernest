@@ -1,8 +1,11 @@
 import JWT from "jsonwebtoken"
 
-const Authmiddle = (req,res,next) =>{
-  const authorization = req.headers.authoriation || req.headers.Authoriation
-  const Token = authorization.split(' ')[1]
+export const Authmiddle = (req,res,next) =>{
+ const authorization = req.headers.authorization || req.headers.Authorization;
+const Token = authorization?.startsWith('Bearer ') 
+  ? authorization.split(' ')[1] 
+  : null;
+
 
   if(!authorization || !Token){
     return res.status(404).json({

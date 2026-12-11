@@ -1,6 +1,6 @@
 import JWT from 'jsonwebtoken'
-import { asyncHandler } from '../utils/AsyncHandler'
-import { AuthModel } from '../model/Auth.model'
+import { asyncHandler } from '../utils/AsyncHandler.js'
+import { AuthModel } from '../model/Auth.model.js'
 import Bcrypt from 'bcrypt'
 const GenerateToken = (email) =>{
 
@@ -16,15 +16,24 @@ const GenerateToken = (email) =>{
 const AuthSignUp = asyncHandler(async(req,res)=>{
   const {password,email} = req.body
 
-  if(!password || !email){
+    if(!password || !email){
    return res.status(400).json({
       message:"Name and Password is required",
       success:false
     })
   }
 
+  const AlreadyExist = await AuthModel.findOne({email})
+  if(AlreadyExist){
+      return res.status(400).json({
+      message:"Already exist",
+      success:false
+    })
+  }
+  
+
   const bcryptedPassword = await Bcrypt.hash(password,12)
-  if (password !== "MurtazaKing"&&email !== "murtazaali026778@gmail.com") {
+  if (password !== process.env.OWNER_PASSWORD|| email !== process.env.OWNER_EMAIL) {
       return res.status(400).json({
       message:"Incorrect Details",
       success:false
@@ -51,7 +60,7 @@ const AuthSignUp = asyncHandler(async(req,res)=>{
     secure: true,    
     sameSite: 'lax', 
     maxAge:15 * 24 * 60 * 60 * 1000
-  }).status(200).json({
+  }).status(201).json({
       message:"Owner Confirmed successfully",
         AccessToken,
       
@@ -68,10 +77,13 @@ const AuthLogin = asyncHandler(async(req,res)=>{
       success:false
     })
   }
-  const Data = await AuthModel.find({
-    password
-  })
-
+    const Data = await AuthModel.findOne({email})
+  if(!Data){
+      return res.status(400).json({
+      message:"Plz Signup First,",
+      success:false
+    })
+  }
    const bcryptedPassword = await Bcrypt.compare(password,Data.password)
    if(!bcryptedPassword){
        return res.status(400).json({
@@ -79,7 +91,8 @@ const AuthLogin = asyncHandler(async(req,res)=>{
       success:false
     })
    }
-
+   
+  
     const AccessToken = GenerateToken(email)
     const RefreshToken = GenerateToken(email)
 
@@ -104,7 +117,7 @@ const AuthLogin = asyncHandler(async(req,res)=>{
 })
 
 const Refresh = asyncHandler(async(req,res)=>{
-  const {RefreshToken} = req.cookie
+  const {RefreshToken} = req.cookies
   if(!RefreshToken){
        return res.status(404).json({
       message:"Cookie Not Found",
@@ -122,8 +135,8 @@ const Refresh = asyncHandler(async(req,res)=>{
   }
 
    
-    const AccessToken = GenerateToken(email)
-    const refresh = GenerateToken(email)
+    const AccessToken = GenerateToken(decoded.email)
+    const refresh = GenerateToken(decoded.email)
 
      if(!AccessToken || !refresh) {
        return res.status(500).json({
@@ -145,4 +158,26 @@ const Refresh = asyncHandler(async(req,res)=>{
 })
 
 
-export {AuthLogin,AuthSignUp,Refresh}
+const Logout = asyncHandler(async(req,res)=>{
+   const {RefreshToken} = req.cookies
+  if(!RefreshToken){
+       return res.status(404).json({
+      message:"Cookie Not Found",
+      success:false
+    })
+  }
+
+    res.clearCookie("RefreshToken", {
+    httpOnly: true,
+    sameSite: "strict",
+    path: "/", 
+  });
+
+  return res.status(200).json({
+    message: "Logged out successfully",
+    success: true
+  })
+})
+
+
+export {AuthLogin,AuthSignUp,Refresh,Logout}

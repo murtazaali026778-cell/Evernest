@@ -33,6 +33,7 @@ if(!Product){
   Product,
   Information:StoreInformation,
   price:Product.price,
+  id:Date.now(),
   name:Product.name,
   Shipping:'pending',
  })
@@ -76,10 +77,10 @@ const ReadOrders = asyncHandler(async(req,res)=>{
 
 
 let DeleteCompletedOrder = asyncHandler(async(req,res)=>{
-  const {_id} = req.params
+  const {id} = req.params
 
-  const Order = OrderModel.findByIdAndDelete({
-    _id
+  const Order = OrderModel.findOneAndDelete({
+    id
   })
 
   if(!Order){
@@ -98,7 +99,7 @@ let DeleteCompletedOrder = asyncHandler(async(req,res)=>{
 
 
 let CompleteOrder = asyncHandler(async(req,res)=>{
-  const [_id] = req.params
+  const {id}= req.params
   const {Shipping} = req.body
 
   
@@ -109,7 +110,7 @@ let CompleteOrder = asyncHandler(async(req,res)=>{
     })
   }
   const updateOrder = await OrderModel.findOneAndUpdate({
-    _id,
+    id
   },{
     $set:{Shipping}
   })
@@ -125,5 +126,8 @@ let CompleteOrder = asyncHandler(async(req,res)=>{
   })
   
 })
+
+
+
 
 export {Order,ReadOrders,DeleteCompletedOrder,CompleteOrder}

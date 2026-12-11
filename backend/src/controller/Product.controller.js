@@ -93,20 +93,37 @@ const updateData = asyncHandler(async(req,res)=>{
   for(const data in req.body){
    if(data != undefined) UpdatedFields[data] = req.body[data] ;
   }
-  const {image} = req.file
+  const image = req.file
+  let  newURL;
    let PublicPicId;
    
-    if(image){
-      const product = await ProductModel.findOne({id})
-      await cloudinary.uploader.destroy(product.PublicPicId)
-      cloudinary.uploader.destroy
-    const Image = await cloudinary.uploader.upload(image?.path)
-    UpdatedFields.pic = Image
+    try {
+      console.log('Entered');
+         const product = await ProductModel.findOne({id})
+      if(!product){
+        return res.status(404).json({
+          message:"Product not found",
+          success:false
+        })
+      }
+    if(product.PublicPicId)  await cloudinary.uploader.destroy(product.PublicPicId)
+       const Image = await cloudinary.uploader.upload(image?.path)
+    // UpdatedFields.image = Image
+    
      newURL = Image?.secure_url
      PublicPicId = Image?.public_id
+     UpdatedFields.pic = newURL
      UpdatedFields.PublicPicId = PublicPicId
-    fs.unlinkSync(image.path)
-  }
+    } catch (error) {
+      console.log('Error aagaya ',error);
+      
+    } finally {
+      if(image.path){
+        fs.unlinkSync(image.path)
+      }
+    }
+
+  
    const Product = await ProductModel.findOneAndUpdate({id},
    { $set:UpdatedFields}
    );
@@ -134,16 +151,17 @@ const DeleteData = asyncHandler(async(req,res)=>{
 
 
   let Product = await ProductModel.findOneAndDelete({id})
-  if (Product.PublicPicId) {
-     await cloudinary.uploader.destroy(Product.PublicPicId)
-  }
- 
+  
   if (!Product) {
     return res.status(404).json({
       message:"ProductNotFound",
       success:false
     })
   }
+  if (Product.PublicPicId) {
+     await cloudinary.uploader.destroy(Product.PublicPicId)
+  }
+ 
 
 
   return res.status(200).json({

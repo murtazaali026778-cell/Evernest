@@ -1,12 +1,15 @@
-import React, { useRef,useEffect } from 'react'
+import React, { useRef,useEffect, useContext } from 'react'
 import HeroSpotlight from '../components/HeroSpotlight'
 import B3 from '../src/assets/B3.webp'
 import B2 from '../src/assets/BOTTLE2.webp'
 import B1 from '../src/assets/BOOTLE1.webp'
+import   {useQuery} from '@tanstack/react-query'
 import {ChevronLeft, ChevronRight} from 'lucide-react'
 import './Home.css'
 import Pics from '../components/Pics'
+
 import Product from '../components/Product'
+import axios from 'axios'
 
 function Home() {
   const boxRef = useRef(null)
@@ -18,6 +21,12 @@ function Home() {
     });
   }
 };
+
+
+async function fetchNewArrivals() {
+  const response = await axios.get("/api/v1/product?IsNewArrival=true");
+  return response.data;
+}
 const scrollle = () =>{
     if (boxRef.current) {
     boxRef.current.scrollBy({
@@ -34,6 +43,13 @@ const scrollle = () =>{
       behavior: 'instant',
     });
   }, []);
+
+
+const { data, isError, isPending } = useQuery({
+  queryKey: ["NewArrivalProduct"],
+  queryFn: fetchNewArrivals
+});
+
 const waterBottles = [
   {
     id: 1,
@@ -97,9 +113,10 @@ const waterBottles = [
       link:'/travel'
     }
   ]
-
+  
   return (
     <>
+ 
       <HeroSpotlight />
       <div className='category'>
         <h2 className='categoryText'>
@@ -123,7 +140,7 @@ const waterBottles = [
          <div className='new'>
           <div className='forflex'>
             <span>
-          <h4 className='h4arr'>New Arrivals</h4>
+          <h4 className='h4arr'>{isError? isError?.message : "New Arrival"}</h4>
           <p className='arr'>The most recent addition to the shop</p>
           </span>
           <span className='flex gap-1 '>
@@ -138,8 +155,8 @@ const waterBottles = [
           </span>
           </div>
           <div className="productParent" ref={boxRef}>
-          {waterBottles.map((b)=>{
-            return(<Product name={b.name} price={b.price} image={b.image} id={b.id}/>)
+          {data?.Product.map((b)=>{
+            return(<Product name={b.name} price={b.price} image={b.pic} id={b.id}/>)
           })}
               
           </div>

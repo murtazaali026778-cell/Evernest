@@ -25,7 +25,7 @@ const AddProduct = asyncHandler(async (req, res) => {
   const Link = Pic.secure_url;
   const PublicPicId = Pic.public_id;
 
-  const IsPresentPic = await ProductModel.findOne({ pic: Link });
+  const IsPresentPic = await ProductModel.findOne({ pic: Link }).lean();
 
   if (IsPresentPic) {
     return res.status(400).json({
@@ -34,10 +34,10 @@ const AddProduct = asyncHandler(async (req, res) => {
     });
   }
   const Product = await ProductModel.create({
-    name,
-    type,
-    id:Date.now(),
-    price,
+   name: String(name).trim(),
+    type: String(type).trim(),
+    id: Date.now(),
+    price: Number(price),
     PublicPicId,
     IsNewArrival,
     pic: Link,
@@ -51,31 +51,38 @@ const AddProduct = asyncHandler(async (req, res) => {
 });
 
 const ReadProduct = asyncHandler(async (req, res) => {
-  const { type, id, IsNewArrival, search, all,limit,page } = req.query ?? {};
+  const { type, id, IsNewArrival, search, all,limit=20,page=1 } = req.query ?? {};
   let filter = {};
+  let sort = {}
   let Product = {};
   const skip = (Number(page)-1)*Number(limit)
-  if (all === "true") {
-    Product = await ProductModel.find().limit(Number(limit)).skip(skip);
-    return res.status(200).json({
-      message: "Here",
-      Product,
-    });
-  }
-
+if (all!= 'true') {
   if (id) filter.id = Number(id);
   if (IsNewArrival == 'true' ) filter.IsNewArrival = true;
    if (IsNewArrival == 'false' ) filter.IsNewArrival = false;
   if (type) filter.type = type;
+  
+}
+  
 
  let  query =  ProductModel.find(filter).limit(Number(limit)).skip(skip);
 
   if (search?.trim().toLowerCase() === "lowtohigh") {
      query = query.sort({price:1});
+     sort.price = 1
   }
 
   if (search?.trim().toLowerCase() === "hightolow") {
      query = query.sort({price:-1});
+      sort.price = -1
+  }
+
+  if (all === "true") {
+    Product = await ProductModel.find().limit(Number(limit)).skip(skip).sort(sort);
+    return res.status(200).json({
+      message: "Here",
+      Product,
+    });
   }
   Product = await query
   res.status(200).json({

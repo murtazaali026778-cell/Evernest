@@ -37,20 +37,21 @@ const InformationSchema = new mongoose.Schema({
   }
 })
 const Order = new mongoose.Schema({
-  Quantity:{
-    type:Number,
-    required:true
-  },
+ 
     id:{
     type:Number,
     unique:true
   },
-  Product:{
+  Products:[{
+   Product: {
     type:mongoose.Schema.Types.ObjectId,
     ref:'ProductModel',
-  },
-  price:{ type:Number},
+     
+  },price:{ type:Number},
+  Quantity:{type:Number},
   name:{ type:String},
+  }],
+ 
   Shipping:{
     type:String,
     default:'pending'
@@ -59,27 +60,5 @@ const Order = new mongoose.Schema({
   },{timestamps: true}
   
 )
-const AddtoCartSchema = new Schema({
-  items:[{
-   Product: {
-      type:mongoose.Schema.Types.ObjectId,
-      ref:'ProductModel'
-    },
-    Quantity:{
-      type:Number,
-      required:true,
-      min:1
-    },
-    price:{
-      type:String
-    }}
-  ],
-  Information:InformationSchema,
-  TotalAmount:{
-    type:Number,
-    required:true
-  }
-  
-})
+
 export const OrderModel = mongoose.model('OrderModel',Order,'Orders')
-export const AddtoCartModel = mongoose.model('AddtoCartModel',AddtoCartSchema,"CartOrders")

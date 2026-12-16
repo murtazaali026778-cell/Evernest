@@ -9,7 +9,9 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import {  Link } from 'react-router-dom';
+import axios from 'axios';
 import './Bought.css';
+import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 import NotificationPro from '../components/Notification';
 
@@ -17,15 +19,23 @@ import NotificationPro from '../components/Notification';
 const Bought = () => {
   const [Count, setCount] = useState(1);
   const [Open, setOpen] = useState(false )
-
   const {id} = useParams()
 
+  async function fetchNewArrivals() {
+  const response = await axios.get(`/api/v1/product?id=${id}`);
+  
+  console.log(response.data);
+  
+  return response.data;
+}
 
 
-  const data = {
-    Name:"Premium Stewel Water Bottle",
-    Price:999
-  }
+const { data, isError, isPending } = useQuery({
+  queryKey: ["SpecificProduct"],
+  queryFn: fetchNewArrivals,
+});
+
+
   
   
 
@@ -37,7 +47,7 @@ const Bought = () => {
     });
   }, []);
  const addCart = () => {
-  // 1. Parse the JSON string from localStorage, or default to an empty array
+
   const existingCart = localStorage.getItem('Cart');
   const Cart = existingCart ? JSON.parse(existingCart) : [];
 
@@ -88,7 +98,7 @@ const Bought = () => {
           <div className="product-image-column">
             <div className="product-image-wrapper">
               <img
-                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80"
+                src={data?.Product[0]?.pic}
                 alt="Skmei 2271 Dual Time Digital Steel Watch - Silver Gold"
                 className="product-main-image"
               />
@@ -97,14 +107,14 @@ const Bought = () => {
 
         
           <div className="product-info-column">
-            <span className="product-brand">SKMEI</span>
+            <span className="product-brand">{isError? isError?.data : data?.Product[0]?.name}</span>
 
             <h1 className="product-title">
-              {data.Name}
+              {data?.Product[0]?.name}
             </h1>
 
             <div className="purchase-card">
-              <div className="product-price">PKR {data.Price}</div>
+              <div className="product-price">PKR {data?.Product[0]?.price}</div>
 
               <div className="stock-status">
                 <span className="stock-dot"></span>
@@ -112,7 +122,7 @@ const Bought = () => {
                 
               </div>
 
-              {/* Quantity & Add to Cart Row */}
+             
               <div className="cart-actions-row">
                 <div className="quantity-selector">
                   <button
@@ -140,14 +150,14 @@ const Bought = () => {
                 </button>
               </div>
 
-              {/* Buy It Now Button */}
+             
               <Link to={`/checkout/${id}`}>
               <button type="button" className="buy-now-btn">
                 Buy it now
               </button>
               </Link>
 
-              {/* Trust Badges Grid Mapped Dynamically */}
+             
               <div className="badges-grid">
                 {trustBadges.map((badge) => {
                   const Component = badge.href ? 'a' : 'div';

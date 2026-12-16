@@ -2,132 +2,160 @@ import { asyncHandler } from "../utils/AsyncHandler.js";
 import { OrderModel } from "../model/Order.model.js";
 import { ProductModel } from "../model/Product.moodel.js";
 
+const Order = asyncHandler(async (req, res) => {
+  const { Information, id } = req.body;
 
+  if (!Array.isArray(id) || id.length === 0) {
+    return res.status(400).json({
+      message: "Give Product ids",
+      success: false,
+    });
+  }
+  if (!Information ) {
+    return res.status(400).json({
+      message: "Plz Provide Information",
+      success: false,
+    });
+  }
+  let ProductIds = [];
 
+  for (let ProductId of id) {
+    const Quantity = Number(ProductId?.Quantity);
 
-
-const Order = asyncHandler(async(req,res)=>{
-  const {Information,Quantity,id} = req.body
- 
-  
-  if(!Information||!Quantity||!id ){
-   return  res.status(400).json({
-      message:"Plz Provide Information",
-      success:false
-    })
+    if (!Quantity || !isFinite(Quantity) || Quantity < 1) {
+      return res.status(404).json({
+        message: "Quantity must be valid ",
+        success: false,
+      });
+     
+    }
+     ProductIds.push(ProductId.id);
   }
 
-  const Product = await ProductModel.findOne({id})
-if(!Product){
-  res.status(404).json({
-    message:"Product Not found",
-    success:false
-  })
-}
- const StoreInformation = {}
- for(const data in Information){
-     if(data != undefined) StoreInformation[data] = Information[data] 
- }
- const ProductOrder = OrderModel.create({
-  Quantity,
-  Product,
-  Information:StoreInformation,
-  price:Product.price,
-  id:Date.now(),
-  name:Product.name,
-  Shipping:'pending',
- })
- 
- 
+  const FoundProducts = await ProductModel.find({ id: { $in: ProductIds } });
+  if (!FoundProducts) {
+    return res.status(404).json({
+      message: "Quantity must be valid ",
+      success: false,
+    });
+  }
 
- if(!ProductOrder){
-   res.status(500).json({
-    message:"Internal server Error",
-    success:false
-  })
+  const OrderedProduct = new Map();
+  for (const Product of FoundProducts) {
+    OrderedProduct.set(Product.id, Product);
+  }
+  const Products = [];
+  let TotalAmount = 0;
+  for (const Tanzeela of id) {
+    const FoundProduct = OrderedProduct.get(Tanzeela.id);
 
- }
-return  res.status(200).json({
-  message:"Order is Registered",
-  Product
+    if (!FoundProduct) {
+      return res.status(404).json({
+        message: `Product not Found${Tanzeela.id}`,
+        success: false,
+      });
+    }
 
- })
-})
+    TotalAmount += FoundProduct.price * Tanzeela.quantity;
+
+    Products.push({
+         Product: FoundProduct._id,
+      price: FoundProduct.price,
+      Quantity: Tanzeela.Quantity,
+      name: FoundProduct.name,
+    });
+  }
 
 
 
+  let StoreInformation = {};
+  for (const data in Information) {
+    if (data != undefined) StoreInformation[data] = Information[data];
+  }
+  const ProductOrder = await OrderModel.create({
+    id: Date.now(),
+    Products,
+    Shipping: "pending",
+    Information: StoreInformation,
+  });
 
-const ReadOrders = asyncHandler(async(req,res)=>{
-  const {limit,page} = req.query
-  const skip = (Number(page)-1)*Number(limit)
-  const Orders =await  OrderModel.find().sort({createdAt: -1}).limit(Number(limit)).skip(skip)
+  if (!ProductOrder) {
+    return res.status(500).json({
+      message: "Internal server Error",
+      success: false,
+    });
+  }
+  return res.status(200).json({
+    message: "Order is Registered",
+    ProductOrder,
+  });
+});
 
+
+
+
+const ReadOrders = asyncHandler(async (req, res) => {
+  const { limit, page } = req.query;
+  const skip = (Number(page) - 1) * Number(limit);
+  const Orders = await OrderModel.find()
+    .sort({ createdAt: -1 })
+    .limit(Number(limit))
+    .skip(skip);
 
   res.status(200).json({
-    message:"Here are your Orders",
+    message: "Here are your Orders",
     Orders,
-  })
+  });
+});
 
-
-
-
-
-})
-
-
-
-let DeleteCompletedOrder = asyncHandler(async(req,res)=>{
-  const {id} = req.params
+let DeleteCompletedOrder = asyncHandler(async (req, res) => {
+  const { id } = req.params;
 
   const Order = OrderModel.findOneAndDelete({
-    id
-  })
+    id,
+  });
 
-  if(!Order){
+  if (!Order) {
     return res.status(400).json({
-      message:"Internal Server Error",
-      success:false
-    })
+      message: "Internal Server Error",
+      success: false,
+    });
   }
 
   return res.status(200).json({
-    message:"Order Completed SuccessFully",
-    success:true
-  })
+    message: "Order Completed SuccessFully",
+    success: true,
+  });
+});
 
-})
+let CompleteOrder = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+  const { Shipping } = req.body;
 
-
-let CompleteOrder = asyncHandler(async(req,res)=>{
-  const {id}= req.params
-  const {Shipping} = req.body
-
-  
   if (!id) {
     return res.status(400).json({
-      message:"Pl Provide Id",
-      success:false
-    })
+      message: "Pl Provide Id",
+      success: false,
+    });
   }
-  const updateOrder = await OrderModel.findOneAndUpdate({
-    id
-  },{
-    $set:{Shipping}
-  })
-  if(!updateOrder){
+  const updateOrder = await OrderModel.findOneAndUpdate(
+    {
+      id,
+    },
+    {
+      $set: { Shipping },
+    },
+  );
+  if (!updateOrder) {
     return res.status(404).json({
-      message:"Product not Found",
-      success:false
-    })
+      message: "Product not Found",
+      success: false,
+    });
   }
   return res.status(200).json({
-    message:"Order Updated Successfully",
-    success:true
-  })
-  
-})
+    message: "Order Updated Successfully",
+    success: true,
+  });
+});
 
-
-
-
-export {Order,ReadOrders,DeleteCompletedOrder,CompleteOrder}
+export { Order, ReadOrders, DeleteCompletedOrder, CompleteOrder };

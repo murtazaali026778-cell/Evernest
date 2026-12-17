@@ -1,32 +1,18 @@
 import  { useEffect, useState } from "react";
 import Product from "./Product";
-import axios from "axios";
-import { useQuery } from "@tanstack/react-query";
+import { SortedProducts } from "../queryoptions/Queries";
 
-const ShopPage = ({ page, Products,type }) => {
-  const Act = (e) => {
-    setPTR(e);
-  };
+const ShopPage = ({ page, type }) => {
+
   const [PTR, setPTR] = useState("");
 
-  const URL = type === 'all'? '/api/v1/product?all=true' : `/api/v1/product?type=${type}` ;
+  
   const HandleClick = (value) =>{
     setPTR(value)
   }
-
-
-  const arrange = async () => {
-    const IfIncludeSearch = PTR.length != 0 ?'&search=' : ''
-    const ArrangedData = await axios.get((URL+ IfIncludeSearch+String(PTR).toLowerCase()).trim())
-
-    return ArrangedData.data
-    }
-
-    const {data,isFetching,refetch} = useQuery({
-      queryKey:["ArrangedProducts",PTR,type],
-      queryFn:arrange,
-     
-    })
+    const {data} = SortedProducts(PTR,type)
+    console.log(data);
+    
   useEffect(() => {
     window.scrollTo({
       top: 0,
@@ -34,8 +20,12 @@ const ShopPage = ({ page, Products,type }) => {
       behavior: "instant",
     });
   },[]);
+console.log(data);
 
-  const item = data?.Product ?? Products ?? []
+const Products = data?.pages.flatMap(
+  (page) => page.Product
+) ?? [];
+console.log(Products)
   return (
     <main className="couples-collection">
       <div className="collection-breadcrumbs">
@@ -64,7 +54,6 @@ const ShopPage = ({ page, Products,type }) => {
           <button
            className={PTR === "lowToHigh" ? "active sort-button" : "sort-button"}
             onClick={() => {
-              
               HandleClick('lowToHigh')
             }}
           >
@@ -87,40 +76,15 @@ const ShopPage = ({ page, Products,type }) => {
   className={Products?.length === 0 ? "nope" : "collection-products"}
 
       >
-        {item?.length == 0 ? (
+        {Array.isArray(Products)&&Products?.length == 0 ? (
           <div className="nope">No Prduct available at that moment</div>
         ) : (
-          item.map((p) => {
+         Array.isArray(Products)&& Products?.map((p) => {
           return  <Product key={p?.id} name={p?.name} price={p?.price} image={p?.pic} id={p?.id} />
           })
         )}
 
-        {/* IsNewArrival
-: 
-true
-PublicPicId
-: 
-"mm9khypgzqgheihwyed8"
-id
-: 
-1797337565768
-name
-: 
-"Exclusive"
-pic
-: 
-"https://res.cloudinary.com/palc1ekb/image/upload/v1797337555/mm9khypgzqgheihwyed8.jpg"
-price
-: 
-1000
-type
-: 
-"sports"
-__v
-: 
-0
-_id
-:  */}
+      
 
       </section>
     </main>

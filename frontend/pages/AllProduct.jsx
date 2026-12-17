@@ -6,22 +6,22 @@ import { useQuery } from '@tanstack/react-query'
 
 const AllProduct = () => {
 
-  const fetchAll = async() =>{
-    const response =await  axios.get('/api/v1/product?all=true')
-    console.log(response.data);
+  // const fetchAll = async() =>{
+  //   const response =await  axios.get('/api/v1/product?all=true')
     
-    return response.data
+    
+  //   return response.data
 
-  }
+  // }
 
 
-  const {data} = useQuery({
-    queryKey:["AllProducts"],
-    queryFn:fetchAll
-  })
-  let product = []
+  // const {data} = useQuery({
+  //   queryKey:["AllProducts"],
+  //   queryFn:fetchAll
+  // })
+  
   return (
-     <ShopPage page='Shop EverThing' Products={data?.Product} type='all'/>
+     <ShopPage page='Shop EverThing' type='all'/>
   )
 }
 

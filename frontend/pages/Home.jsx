@@ -1,15 +1,17 @@
-import React, { useRef,useEffect, useContext } from 'react'
+import  { useRef,useEffect, useContext } from 'react'
 import HeroSpotlight from '../components/HeroSpotlight'
 import B3 from '../src/assets/B3.webp'
 import B2 from '../src/assets/BOTTLE2.webp'
 import B1 from '../src/assets/BOOTLE1.webp'
-import   {useQuery} from '@tanstack/react-query'
+
 import {ChevronLeft, ChevronRight} from 'lucide-react'
 import './Home.css'
 import Pics from '../components/Pics'
 
 import Product from '../components/Product'
-import axios from 'axios'
+
+
+import { NewArrivalProducts } from '../queryoptions/Queries'
 
 function Home() {
   const boxRef = useRef(null)
@@ -22,11 +24,6 @@ function Home() {
   }
 };
 
-
-async function fetchNewArrivals() {
-  const response = await axios.get("/api/v1/product?IsNewArrival=true");
-  return response.data;
-}
 const scrollle = () =>{
     if (boxRef.current) {
     boxRef.current.scrollBy({
@@ -45,10 +42,7 @@ const scrollle = () =>{
   }, []);
 
 
-const { data, isError, isPending } = useQuery({
-  queryKey: ["NewArrivalProduct"],
-  queryFn: fetchNewArrivals
-});
+const { data, isError, isPending } = NewArrivalProducts()
 
 const waterBottles = [
   {
@@ -113,6 +107,7 @@ const waterBottles = [
       link:'/travel'
     }
   ]
+ 
   
   return (
     <>

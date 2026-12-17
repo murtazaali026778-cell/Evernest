@@ -1,0 +1,20 @@
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { fetchNewArrivals } from "../API/ProductAPI";
+import { arrangeProduct } from "../API/ProductAPI";
+
+export const NewArrivalProducts = () =>{
+  return useQuery({
+    queryKey:['New Arrival'],
+    queryFn:fetchNewArrivals
+  })
+}
+
+export const SortedProducts = (PTR,type) =>{
+  return useInfiniteQuery({
+        queryKey:["ArrangedProducts",PTR,type],
+        queryFn:({pageParam})=>arrangeProduct(type,PTR,pageParam),
+        getNextPageParam:(last,all)=>{
+          return Array.isArray(last)&& last.length == 20 ? all.length + 1 : undefined
+        }
+  })
+}

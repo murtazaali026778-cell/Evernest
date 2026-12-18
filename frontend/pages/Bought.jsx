@@ -7,13 +7,16 @@ import {
   Truck,
   RotateCcw,
   MessageCircle,
+  Loader,
 } from 'lucide-react';
 import {  Link } from 'react-router-dom';
-import axios from 'axios';
+
 import './Bought.css';
-import { useQuery } from '@tanstack/react-query';
+
 import { useParams } from 'react-router-dom';
 import NotificationPro from '../components/Notification';
+
+import { getSpecificProduct } from '../queryoptions/Queries';
 
 
 const Bought = () => {
@@ -21,19 +24,10 @@ const Bought = () => {
   const [Open, setOpen] = useState(false )
   const {id} = useParams()
 
-  async function fetchNewArrivals() {
-  const response = await axios.get(`/api/v1/product?id=${id}`);
-  
-  console.log(response.data);
-  
-  return response.data;
-}
+ 
 
 
-const { data, isError, isPending } = useQuery({
-  queryKey: ["SpecificProduct"],
-  queryFn: fetchNewArrivals,
-});
+const { data, isError, isPending ,error} = getSpecificProduct(id);
 
 
   
@@ -89,14 +83,17 @@ const { data, isError, isPending } = useQuery({
       icon: <MessageCircle className="badge-icon" />,
     },
   ];
-
+     if(isPending) return <Loader />
   return (
+
     <div className="product-page">
       <div className="product-container">
         <div className="product-grid">
         
           <div className="product-image-column">
             <div className="product-image-wrapper">
+             
+             
               <img
                 src={data?.Product[0]?.pic}
                 alt="Skmei 2271 Dual Time Digital Steel Watch - Silver Gold"
@@ -112,7 +109,7 @@ const { data, isError, isPending } = useQuery({
             <h1 className="product-title">
               {data?.Product[0]?.name}
             </h1>
-
+              {isError && error.message}
             <div className="purchase-card">
               <div className="product-price">PKR {data?.Product[0]?.price}</div>
 

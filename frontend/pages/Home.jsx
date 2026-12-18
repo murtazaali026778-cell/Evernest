@@ -12,6 +12,7 @@ import Product from '../components/Product'
 
 
 import { NewArrivalProducts } from '../queryoptions/Queries'
+import Loader from '../components/loader'
 
 function Home() {
   const boxRef = useRef(null)
@@ -42,7 +43,7 @@ const scrollle = () =>{
   }, []);
 
 
-const { data, isError, isPending } = NewArrivalProducts()
+const { data, isError, isPending ,error} = NewArrivalProducts()
 
 const waterBottles = [
   {
@@ -150,6 +151,8 @@ const waterBottles = [
           </span>
           </div>
           <div className="productParent" ref={boxRef}>
+            {isPending && <Loader />}
+            {isError && error.message}
           {data?.Product.map((b)=>{
             return(<Product name={b.name} price={b.price} image={b.pic} id={b.id}/>)
           })}

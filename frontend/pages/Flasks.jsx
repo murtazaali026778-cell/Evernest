@@ -2,9 +2,9 @@
 import ShopPage from '../components/ShopPage'
 
 const Flasks = () => {
-   let product = []
+  
   return (
-   <ShopPage page='Thermal Bottles ' Products={product} />
+   <ShopPage page='Thermal Bottles ' type={'flask'} />
   )
 }
 

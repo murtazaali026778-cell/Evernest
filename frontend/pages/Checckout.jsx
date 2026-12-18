@@ -4,6 +4,7 @@ import './Checkout.css';
 import { Link, useParams } from 'react-router-dom';
 import Summary from '../components/Summary';
 import EmptyCart from '../components/EmptyCart';
+import { getSpecificProduct } from '../queryoptions/Queries';
 
 export default function Checkout() {
 
@@ -16,6 +17,8 @@ export default function Checkout() {
   },[])
 
   const {checkout} = useParams()
+  const {data,error,isError,isPending} = getSpecificProduct(checkout)
+  
   const Product ={
     name:"Water Cooler",
     price:999,
@@ -32,12 +35,14 @@ export default function Checkout() {
 
 if(checkout){
   return (
+    
     <div className="checkout-page-wrapper">
       <div className="checkout-grid">
         {/* Mobile Order Summary Accordion */}
         <details className="mobile-summary-accordion">
           <summary className="mobile-summary-toggle">
             <span className="mobile-toggle-left">
+             
               <span>Order summary ({Product.quantity} item)</span>
               <svg
                 className="chevron-icon"
@@ -53,7 +58,7 @@ if(checkout){
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </span>
-            <span className="mobile-toggle-price">PKR {Product.price}</span>
+            <span className="mobile-toggle-price">PKR {data?.Product[0]?.price}</span>
           </summary>
 
           <div className="mobile-summary-content">
@@ -61,13 +66,13 @@ if(checkout){
               <div className="summary-product-info">
                 <div className="summary-img-wrapper">
                   <img
-                    src="https://via.placeholder.com/64x64/1f2937/ffffff?text=Watch"
+                    src={data?.Product[0]?.pic}
                     alt="Skmei 2271 Dual Time Watch"
                     className="summary-img"
                   />
                   <span className="summary-qty-badge">1</span>
                 </div>
-                <span className="summary-product-title">{Product.name}</span>
+                <span className="summary-product-title">{data?.Product[0]?.name}</span>
               </div>
               <span className="summary-product-price">{Product.price }</span>
             </div>
@@ -77,7 +82,7 @@ if(checkout){
             <div className="summary-breakdown">
               <div className="breakdown-row">
                 <span>Subtotal</span>
-                <span>PKR {Product.price}</span>
+                <span>PKR {data?.Product[0]?.price}</span>
               </div>
               <div className="breakdown-row">
                 <span>Shipping</span>
@@ -88,7 +93,7 @@ if(checkout){
 
             <div className="summary-total-row">
               <span className="total-label">Total</span>
-              <span className="total-amount">PKR {Product.price+Product.shipping} </span>
+              <span className="total-amount">PKR {data?.Product[0]?.price+Product.shipping} </span>
             </div>
           </div>
         </details>
@@ -285,36 +290,21 @@ if(checkout){
               <div className="summary-product-info">
                 <div className="summary-img-wrapper">
                   <img
-                    src="https://via.placeholder.com/64x64/1f2937/ffffff?text=Watch"
+                    src={data?.Product[0]?.pic}
                     alt="Skmei 2271 Dual Time Watch"
                     className="summary-img"
                   />
                   <span className="summary-qty-badge">{Product.quantity}</span>
                 </div>
-                <span className="summary-product-title">{Product.name}</span>
+                <span className="summary-product-title">{data?.Product[0]?.name}</span>
               </div>
-              <span className="summary-product-price">PKR {Product.price}</span>
+              <span className="summary-product-price">PKR {data?.Product[0]?.price}</span>
             </div>
 
            
 
-            {/* <div className="summary-breakdown">
-              <div className="breakdown-row">
-                <span>Subtotal</span>
-                <span>PKR {Product.price}</span>
-              </div>
-              <div className="breakdown-row">
-                <span>Shipping</span>
-                <span>PKR {Product.shipping}</span>
-              </div>
-              <div className="breakdown-subtext">Standard delivery</div>
-            </div>
-
-            <div className="summary-total-row">
-              <span className="total-label">Total</span>
-              <span className="total-amount">PKR {Product.shipping+Product.price}</span>
-            </div> */}
-            <Summary Product={Product} />
+          
+            <Summary Product={data?.Product[0]} />
           </div>
         </aside>
         

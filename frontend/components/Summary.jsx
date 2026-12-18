@@ -9,14 +9,14 @@ const Summary = ({Product}) => {
               </div>
               <div className="breakdown-row">
                 <span>Shipping</span>
-                <span>PKR {Product.shipping}</span>
+                <span>PKR 300</span>
               </div>
               <div className="breakdown-subtext">Standard delivery</div>
             </div>
 
             <div className="summary-total-row">
               <span className="total-label">Total</span>
-              <span className="total-amount">PKR {Product.shipping+Product.price}</span>
+              <span className="total-amount">PKR {300+Product.price}</span>
             </div></>
   )
 }

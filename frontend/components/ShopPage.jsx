@@ -1,6 +1,8 @@
 import  { useEffect, useState } from "react";
 import Product from "./Product";
 import { SortedProducts } from "../queryoptions/Queries";
+import Loader from "./loader";
+
 
 const ShopPage = ({ page, type }) => {
 
@@ -10,8 +12,8 @@ const ShopPage = ({ page, type }) => {
   const HandleClick = (value) =>{
     setPTR(value)
   }
-    const {data} = SortedProducts(PTR,type)
-    console.log(data);
+    const {data,isPending,isError,error} = SortedProducts(PTR,type)
+    
     
   useEffect(() => {
     window.scrollTo({
@@ -20,12 +22,14 @@ const ShopPage = ({ page, type }) => {
       behavior: "instant",
     });
   },[]);
-console.log(data);
+
 
 const Products = data?.pages.flatMap(
   (page) => page.Product
 ) ?? [];
-console.log(Products)
+
+
+
   return (
     <main className="couples-collection">
       <div className="collection-breadcrumbs">
@@ -73,18 +77,29 @@ console.log(Products)
 
       <section
        
-  className={Products?.length === 0 ? "nope" : "collection-products"}
+  className={Products?.length === 0? "nope" : "collection-products"}
 
       >
-        {Array.isArray(Products)&&Products?.length == 0 ? (
-          <div className="nope">No Prduct available at that moment</div>
-        ) : (
-         Array.isArray(Products)&& Products?.map((p) => {
-          return  <Product key={p?.id} name={p?.name} price={p?.price} image={p?.pic} id={p?.id} />
-          })
-        )}
-
       
+  {isPending ? (
+   <Loader />
+  ) : Products.length === 0 ? (
+    <div className="nope">
+      No Product available at that moment
+    </div>
+  ) : (
+    Products.map((p) => (
+      <Product
+        key={p.id}
+        name={p.name}
+        price={p.price}
+        image={p.pic}
+        id={p.id}
+      />
+    ))
+  )}
+
+      {isError && error.message}
 
       </section>
     </main>

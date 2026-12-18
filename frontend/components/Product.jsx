@@ -1,7 +1,8 @@
 import React from 'react'
 import './Product.css'
+
 import { Link } from 'react-router-dom'
-const Product = ({name,price,image,id}) => {
+const Product = ({name,price,image,id,loading}) => {
   return (
    
     <Link className='mainproduct' to={`/product/${id}`}>
@@ -11,10 +12,10 @@ const Product = ({name,price,image,id}) => {
 
       <div className='texts'>
         <span className='mini-txt'>
-          Evernest
+         {"EverNest"}
         </span>
        <p className='productName'>{name}</p>
-       <p className='price'>PKR  {price}</p>
+       <p className='price'> {'PKR '+price} </p>
        
       </div>
     </Link>

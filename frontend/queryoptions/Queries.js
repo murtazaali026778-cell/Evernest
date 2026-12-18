@@ -1,6 +1,7 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { fetchNewArrivals } from "../API/ProductAPI";
 import { arrangeProduct } from "../API/ProductAPI";
+import { fetchSpecificProduct } from '../API/ProductAPI';
 
 export const NewArrivalProducts = () =>{
   return useQuery({
@@ -17,4 +18,13 @@ export const SortedProducts = (PTR,type) =>{
           return Array.isArray(last)&& last.length == 20 ? all.length + 1 : undefined
         }
   })
+}
+
+export const getSpecificProduct = (id) =>{
+  return useQuery({
+  queryKey: ["SpecificProduct",id],
+  queryFn: ()=>fetchSpecificProduct(id),
+  enabled:!!id
+
+})
 }

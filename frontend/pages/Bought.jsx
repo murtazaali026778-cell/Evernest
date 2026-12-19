@@ -9,13 +9,12 @@ import {
   MessageCircle,
   Loader,
 } from 'lucide-react';
-import {  Link } from 'react-router-dom';
+
 
 import './Bought.css';
 
-import { useParams } from 'react-router-dom';
+import {  useNavigate, useParams } from 'react-router-dom';
 import NotificationPro from '../components/Notification';
-
 import { getSpecificProduct } from '../queryoptions/Queries';
 
 
@@ -28,10 +27,14 @@ const Bought = () => {
 
 
 const { data, isError, isPending ,error} = getSpecificProduct(id);
-
+const navigate = useNavigate()
 
   
-  
+  function CountSaver(){
+    const StringifyQuantity = JSON.stringify(Count)
+    localStorage.setItem(id,StringifyQuantity)
+    navigate(`/checkout/${id}`)
+  }
 
   useEffect(() => {
     window.scrollTo({
@@ -148,11 +151,11 @@ const { data, isError, isPending ,error} = getSpecificProduct(id);
               </div>
 
              
-              <Link to={`/checkout/${id}`}>
-              <button type="button" className="buy-now-btn">
+              
+              <button type="button" onClick={CountSaver} className="buy-now-btn">
                 Buy it now
               </button>
-              </Link>
+             
 
              
               <div className="badges-grid">

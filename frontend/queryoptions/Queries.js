@@ -1,7 +1,8 @@
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import { fetchNewArrivals } from "../API/ProductAPI";
 import { arrangeProduct } from "../API/ProductAPI";
 import { fetchSpecificProduct } from '../API/ProductAPI';
+import { HandleDatafromForm } from "../API/OrderAPI";
 
 export const NewArrivalProducts = () =>{
   return useQuery({
@@ -27,4 +28,10 @@ export const getSpecificProduct = (id) =>{
   enabled:!!id
 
 })
+}
+
+export const SubmitFormData = () =>{
+  return useMutation({
+    mutationFn :  HandleDatafromForm
+  })
 }

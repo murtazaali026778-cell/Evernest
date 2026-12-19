@@ -13,6 +13,11 @@
   padding: 80px;
 
 }
+.error{
+  color: red;
+  word-spacing: 10px;
+  letter-spacing: 2px;
+}
 
 /* Mobile Screen (chote screens ke liye) */
 @media (max-width: 767px) {

@@ -56,7 +56,7 @@ const Order = asyncHandler(async (req, res) => {
       });
     }
 
-    TotalAmount += FoundProduct.price * Tanzeela.quantity;
+    TotalAmount += FoundProduct.price * Tanzeela.Quantity;
 
     Products.push({
          Product: FoundProduct._id,

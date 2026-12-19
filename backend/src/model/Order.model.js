@@ -8,7 +8,8 @@ const InformationSchema = new mongoose.Schema({
     type:String,
     required:[true,"Email is missing"],
     lowerCase:true,
-    trim:true
+    trim:true,
+    
   },
   name:{
     type:String,
@@ -46,7 +47,6 @@ const Order = new mongoose.Schema({
    Product: {
     type:mongoose.Schema.Types.ObjectId,
     ref:'ProductModel',
-     
   },price:{ type:Number},
   Quantity:{type:Number},
   name:{ type:String},

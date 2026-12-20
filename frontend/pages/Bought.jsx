@@ -22,20 +22,15 @@ const Bought = () => {
   const [Count, setCount] = useState(1);
   const [Open, setOpen] = useState(false )
   const {id} = useParams()
-
+   const existingCart = localStorage.getItem('Cart');
+  const parsed = existingCart ? JSON.parse(existingCart) : [];
+  let paramLink;
  
+ if (Array.isArray(parsed)&&parsed.length != 0)   paramLink = parsed.map(item =>item.id).join('-')
 
 
 const { data, isError, isPending ,error} = getSpecificProduct(id);
 const navigate = useNavigate()
-
-  
-  function CountSaver(){
-    const StringifyQuantity = JSON.stringify(Count)
-    localStorage.setItem(id,StringifyQuantity)
-    navigate(`/checkout/${id}`)
-  }
-
   useEffect(() => {
     window.scrollTo({
       top: 0,
@@ -43,25 +38,40 @@ const navigate = useNavigate()
       behavior: 'instant',
     });
   }, []);
- const addCart = () => {
-
-  const existingCart = localStorage.getItem('Cart');
-  const Cart = existingCart ? JSON.parse(existingCart) : [];
-
- 
-  if (Array.isArray(Cart)) {
-    Cart.push({ ObjectID: id });
-  }
-
-
-  localStorage.setItem('Cart', JSON.stringify(Cart));
+const addObjectForShop = (check) => {
+  let cart = [];
 
   
-  setOpen(true);
-  setTimeout(() => {
-    setOpen(false);
-  }, 3000);
+  try {
+    
+    
+    if (Array.isArray(parsed)) cart = parsed;
+  } catch (error) {
+    console.error('Failed to parse cart from localStorage:', error);
+  }
+
+  
+  const existingItemIndex = cart.findIndex((item) => item.id === id);
+
+  if (existingItemIndex > -1) {
+    cart[existingItemIndex].quantity += Count;
+  } else {
+    cart.push({  id,Quantity: Count,pic:data?.Product[0]?.pic,name:data?.Product[0]?.name, price:data?.Product[0]?.price });
+  }
+
+  localStorage.setItem('Cart', JSON.stringify(cart));
+
+  
+  if (check !== 'cart') {
+    navigate(`/checkout/${id}`);
+  } else {
+    setOpen(true);
+    setTimeout(() => {
+      setOpen(false);
+    }, 3000);
+  }
 };
+
 
   const trustBadges = [
     {
@@ -144,7 +154,7 @@ const navigate = useNavigate()
                   </button>
                 </div>
 
-                <button type="button" className="add-to-cart-btn" onClick={addCart}>
+                <button type="button" className="add-to-cart-btn" onClick={()=>addObjectForShop('cart')}>
                   <ShoppingCart className="w-4 h-4" />
                   <span>Add to cart</span>
                 </button>
@@ -152,7 +162,7 @@ const navigate = useNavigate()
 
              
               
-              <button type="button" onClick={CountSaver} className="buy-now-btn">
+              <button type="button" onClick={()=>addObjectForShop('bk')} className="buy-now-btn">
                 Buy it now
               </button>
              

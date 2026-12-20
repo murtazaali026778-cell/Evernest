@@ -9,6 +9,8 @@ import Loader from "../components/loader";
 
 export default function Checkout() {
   const navigate = useNavigate();
+  const JSONEDObj = localStorage.getItem("Cart")
+  const Items = JSONEDObj ? JSON.parse(JSONEDObj) : []
   const mutation = SubmitFormData();
   const [formData, setformData] = useState({
     first_name: "",
@@ -22,13 +24,16 @@ export default function Checkout() {
   });
 
   const { checkout } = useParams();
-  const Quantity = JSON.parse(localStorage.getItem(checkout));
+  const Quantity=8
 
   const HandleSubmit = (e) => {
     console.log("submitted");
 
     e.preventDefault();
+    console.log(Items);
     const payload = {
+      
+      
        Information: {
         email: formData.email,
         name: formData.first_name + " " + formData.last_name,
@@ -38,12 +43,7 @@ export default function Checkout() {
         ...(formData.postalCode && { PostalCode: formData.postalCode }),
         ...(formData.area && { Locality: formData.area }),
       },
-      id: [
-        {
-          Quantity,
-          id: Number(checkout),
-        },
-      ]
+      id: Items
      
     }
     mutation.mutate(payload,{
@@ -77,9 +77,7 @@ export default function Checkout() {
   if (isPending) {
     return <Loader />;
   }
-  if (isError) {
-    return <p>{error.message}</p>;
-  }
+ 
 
   if (checkout) {
     return (

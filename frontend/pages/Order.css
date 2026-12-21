@@ -126,9 +126,8 @@
   background-color: #ffffff;
   border: 1px solid #e7e1d5;
   border-radius: 10px;
-  padding: 20px;
-  
-  margin-top: 90px;
+  padding: 400px;
+  margin-top: 20px;
 }
 
 @media (min-width: 640px) {
@@ -189,8 +188,8 @@
 }
 
 .order-img-wrapper {
-  width: 64px;
-  height: 64px;
+  width: 70px;
+  height: 70px;
   min-width: 64px;
   border-radius: 8px;
   border: 1px solid #e5e0d5;

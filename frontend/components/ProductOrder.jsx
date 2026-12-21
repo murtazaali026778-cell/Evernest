@@ -1,15 +1,30 @@
-import React from 'react'
 
-const ProductOrder = () => {
+import {X} from 'lucide-react'
+const ProductOrder = ({Product,Quantity,Pic,Name,Price,Id}) => {
+  const ProductRemove = (id) =>{
+    let cart = localStorage.getItem("Cart")
+    let  prsedCart = cart ? JSON.parse(cart)  :  []
+    let newArray;
+    if(Array.isArray(prsedCart)&& prsedCart.length !== 0) {
+     newArray =  prsedCart.filter((e)=>{
+        return id !== e.id
+      })
+    }
+    localStorage.setItem('Cart',JSON.stringify(newArray))
+    location.reload()
+    
+  } 
+
+  
   return (
       <div className="order-main-column">
             <div className="order-card">
               <div className="order-card-header">
                 <div>
-                  <h2 className="order-card-title">Order SF-2612-SFNJJ2</h2>
-                  <p className="order-placed-date">Placed 4 December 2026</p>
+                  <h2 className="order-card-title">{Name}2</h2>
+                 
                 </div>
-                <span className="order-received-tag">Order received</span>
+               {Product !== 'cart' ? (<span className='order-received-tag'>Order Received</span>):(<button onClick={()=>{ProductRemove(Id)}}className='cross'><X size={20}/></button>)}
               </div>
 
               <div className="order-divider" />
@@ -18,18 +33,18 @@ const ProductOrder = () => {
                 <div className="order-item-info">
                   <div className="order-img-wrapper">
                     <img
-                      src="https://via.placeholder.com/64x64/1f2937/ffffff?text=Watch"
+                      src={Pic}
                       alt="Crystal Time Chain Date Day Watch"
                       className="order-item-img"
                     />
                   </div>
                   <div className="order-item-details">
-                    <h3 className="order-item-name">Crystal Time Chain Date Day Watch</h3>
-                    <p className="order-item-variant">Two Tone Black</p>
-                    <p className="order-item-qty">Quantity 1</p>
+                    <h3 className="order-item-name">{Name}</h3>
+                   
+                    <p className="order-item-qty">Quantity {Quantity}</p>
                   </div>
                 </div>
-                <span className="order-item-price">PKR 1,900</span>
+                <span className="order-item-price">PKR {Price}</span>
               </div>
             </div>
           </div>

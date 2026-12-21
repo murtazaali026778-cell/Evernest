@@ -21,12 +21,14 @@ export const SortedProducts = (PTR,type) =>{
   })
 }
 
-export const getSpecificProduct = (id) =>{
+export const getSpecificProduct = (id,bool) =>{
+ 
+  
   return useQuery({
   queryKey: ["SpecificProduct",id],
-  queryFn: ()=>fetchSpecificProduct(id),
-  enabled:!!id
-
+  queryFn: ()=> {
+    return fetchSpecificProduct(id)},
+  enabled:bool && !!id
 })
 }
 

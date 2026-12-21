@@ -22,8 +22,7 @@ const Bought = () => {
   const [Count, setCount] = useState(1);
   const [Open, setOpen] = useState(false )
   const {id} = useParams()
-
- 
+  const parsed = JSON.parse(localStorage.getItem('Cart'))
 
 
 const { data, isError, isPending ,error} = getSpecificProduct(id);
@@ -32,7 +31,7 @@ const navigate = useNavigate()
   
   function CountSaver(){
     const StringifyQuantity = JSON.stringify(Count)
-    localStorage.setItem(id,StringifyQuantity)
+    localStorage.setItem("count",StringifyQuantity)
     navigate(`/checkout/${id}`)
   }
 
@@ -43,24 +42,34 @@ const navigate = useNavigate()
       behavior: 'instant',
     });
   }, []);
- const addCart = () => {
-
-  const existingCart = localStorage.getItem('Cart');
-  const Cart = existingCart ? JSON.parse(existingCart) : [];
-
- 
-  if (Array.isArray(Cart)) {
-    Cart.push({ ObjectID: id });
-  }
-
-
-  localStorage.setItem('Cart', JSON.stringify(Cart));
+const addObjectForShop = () => {
+  let cart = [];
 
   
-  setOpen(true);
-  setTimeout(() => {
-    setOpen(false);
-  }, 3000);
+  try {
+    
+    
+    if (Array.isArray(parsed)) cart = parsed;
+  } catch (error) {
+    console.error('Failed to parse cart from localStorage:', error);
+  }
+
+  
+  const existingItemIndex = cart.findIndex((item) => item.id === id);
+
+  if (existingItemIndex > -1) {
+    cart[existingItemIndex].quantity += Count;
+  } else {
+    cart.push({  id,Quantity: Count,pic:data?.Product[0]?.pic,name:data?.Product[0]?.name, price:data?.Product[0]?.price });
+  }
+
+  localStorage.setItem('Cart', JSON.stringify(cart));
+
+    setOpen(true);
+    setTimeout(() => {
+      setOpen(false);
+    }, 3000);
+  
 };
 
   const trustBadges = [
@@ -144,7 +153,7 @@ const navigate = useNavigate()
                   </button>
                 </div>
 
-                <button type="button" className="add-to-cart-btn" onClick={addCart}>
+                <button type="button" className="add-to-cart-btn" onClick={addObjectForShop}>
                   <ShoppingCart className="w-4 h-4" />
                   <span>Add to cart</span>
                 </button>

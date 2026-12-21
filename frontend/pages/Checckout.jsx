@@ -7,7 +7,15 @@ import EmptyCart from "../components/EmptyCart";
 import { getSpecificProduct, SubmitFormData } from "../queryoptions/Queries";
 import Loader from "../components/loader";
 
+
 export default function Checkout() {
+ 
+  const { checkout } = useParams();
+   let ArrayOfIds =  checkout? checkout.split('-') : []
+  const bool = ArrayOfIds.length === 1
+  const Quantity = JSON.parse(localStorage.getItem("count")) ;
+  
+    const { data, error, isError, isPending } = getSpecificProduct(checkout,bool);
   const navigate = useNavigate();
   const mutation = SubmitFormData();
   const [formData, setformData] = useState({
@@ -18,17 +26,41 @@ export default function Checkout() {
     area: "",
     city: "",
     postalCode: "",
-    whatsappNo: 92,
+    whatsappNo: 0,
   });
+ const cart = JSON.parse(localStorage.getItem("Cart")) || [];
+console.log(cart);
 
-  const { checkout } = useParams();
-  const Quantity = JSON.parse(localStorage.getItem(checkout));
+const AllProductSumPrice = {
+  price: cart.reduce((pehla, dosra) => pehla + Number(dosra.price), 0)
+};
 
-  const HandleSubmit = (e) => {
-    console.log("submitted");
 
-    e.preventDefault();
-    const payload = {
+  
+  let ids = [];
+
+  if (bool) {
+    let newArray = cart?.map((e) => ({
+      Quantity: Number(e.Quantity),
+      id: Number(e.id),
+    }));
+
+    ids.push(...newArray);
+  } else {
+    ids.push(
+      {
+        Quantity: Number(Quantity),
+        id: Number(checkout),
+      },
+    );
+  }
+  
+    const Product = {
+      shipping:200
+    }
+  const payload = {
+      
+      
        Information: {
         email: formData.email,
         name: formData.first_name + " " + formData.last_name,
@@ -38,21 +70,19 @@ export default function Checkout() {
         ...(formData.postalCode && { PostalCode: formData.postalCode }),
         ...(formData.area && { Locality: formData.area }),
       },
-      id: [
-        {
-          Quantity,
-          id: Number(checkout),
-        },
-      ]
+      id: ids
      
     }
-    mutation.mutate(payload,{
-      onSuccess:()=>{
-        navigate(`/order/${checkout}`)
-      }
+  const HandleSubmit = (e) => {
+    e.preventDefault();
+    mutation.mutate(payload, {
+      onSuccess: () => {
+        navigate(`/order/${checkout}`);
+      },
     });
   };
-
+   
+    
   useEffect(() => {
     window.scrollTo({
       top: 0,
@@ -61,22 +91,12 @@ export default function Checkout() {
     });
   }, []);
 
-  const { data, error, isError, isPending } = getSpecificProduct(checkout);
-
-  const Product = {
-    name: "Water Cooler",
-    price: 999,
-    shipping: 300,
-    quantity: 1,
-    checkout,
-  };
-
   if (!checkout) {
     return <EmptyCart />;
   }
-  if (isPending) {
-    return <Loader />;
-  }
+  // if (isPending) {
+  //   return <Loader />;
+  // }
   if (isError) {
     return <p>{error.message}</p>;
   }
@@ -84,12 +104,16 @@ export default function Checkout() {
   if (checkout) {
     return (
       <div className="checkout-page-wrapper">
+               {" "}
         <div className="checkout-grid">
+                   {" "}
           <details className="mobile-summary-accordion">
+                       {" "}
             <summary className="mobile-summary-toggle">
+                           {" "}
               <span className="mobile-toggle-left">
-                {console.log(Quantity, checkout)}
-                <span>Order summary ({Quantity} item)</span>
+                                              {" "}
+                <span>Order summary ({Quantity} item)</span>               {" "}
                 <svg
                   className="chevron-icon"
                   width="16"
@@ -101,60 +125,90 @@ export default function Checkout() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
-                  <polyline points="6 9 12 15 18 9" />
+                                    <polyline points="6 9 12 15 18 9" />       
+                         {" "}
                 </svg>
+                             {" "}
               </span>
+                                           {" "}
               <span className="mobile-toggle-price">
-                PKR {data?.Product[0]?.price}
+                              {"PKR " + data?.Product[0]?.price}           
+                 {" "}
               </span>
+                         {" "}
             </summary>
-
+                       {" "}
             <div className="mobile-summary-content">
+                           {" "}
               <div className="summary-product-row">
+                               {" "}
                 <div className="summary-product-info">
+                                   {" "}
                   <div className="summary-img-wrapper">
+                                       {" "}
                     <img
                       src={data?.Product[0]?.pic}
                       alt="Skmei 2271 Dual Time Watch"
                       className="summary-img"
                     />
-                    <span className="summary-qty-badge">1</span>
+                                       {" "}
+                    <span className="summary-qty-badge">1</span>               
+                     {" "}
                   </div>
+                                   {" "}
                   <span className="summary-product-title">
-                    {data?.Product[0]?.name}
+                                        {data?.Product[0]?.name}               
+                     {" "}
                   </span>
+                                 {" "}
                 </div>
-                <span className="summary-product-price">{Product.price}</span>
+                               {" "}
+                <span className="summary-product-price">{data?.Product[0].price}</span> 
+                           {" "}
               </div>
-
+                           {" "}
               <div className="summary-breakdown">
+                               {" "}
                 <div className="breakdown-row">
-                  <span>Subtotal</span>
-                  <span>PKR {data?.Product[0]?.price}</span>
+                                    <span>Subtotal</span>                 {" "}
+                  <span>PKR {data?.Product[0]?.price}</span>               {" "}
                 </div>
+                               {" "}
                 <div className="breakdown-row">
-                  <span>Shipping</span>
-                  <span>{Product.shipping}</span>
+                                    <span>Shipping</span>                 {" "}
+                  <span>{Product.shipping}</span>               {" "}
                 </div>
-                <div className="breakdown-subtext">Standard delivery</div>
+                               {" "}
+                <div className="breakdown-subtext">Standard delivery</div>     
+                       {" "}
               </div>
-
+                           {" "}
               <div className="summary-total-row">
-                <span className="total-label">Total</span>
+                                <span className="total-label">Total</span>     
+                         {" "}
                 <span className="total-amount">
-                  PKR {data?.Product[0]?.price + Product.shipping}{" "}
+                                    PKR{" "}
+                  {data?.Product[0]?.price + Product.shipping}              
+                   {" "}
                 </span>
+                             {" "}
               </div>
+                         {" "}
             </div>
+                     {" "}
           </details>
-
+                   {" "}
           <form className="checkout-form-column" onSubmit={HandleSubmit}>
+                       {" "}
             <section className="checkout-card">
-              <h2 className="section-heading">Contact</h2>
+                            <h2 className="section-heading">Contact</h2>       
+                   {" "}
               <div className="form-group">
+                               {" "}
                 <label className="field-label" htmlFor="email">
-                  Email address
+                                    Email address                {" "}
                 </label>
+                               {" "}
                 <input
                   id="email"
                   name="email"
@@ -169,21 +223,29 @@ export default function Checkout() {
                   value={formData.email}
                   required
                 />
+                               {" "}
                 <p className="field-helper">
-                  Your confirmation and any delivery updates go here.
+                                    Your confirmation and any delivery updates
+                  go here.                {" "}
                 </p>
+                             {" "}
               </div>
+                         {" "}
             </section>
-
+                       {" "}
             <section className="checkout-card">
-              <h2 className="section-heading">Delivery</h2>
+                            <h2 className="section-heading">Delivery</h2>       
+                   {" "}
               <p className="section-subtext">We deliver all across Pakistan.</p>
-
+                           {" "}
               <div className="form-row-two">
+                               {" "}
                 <div className="form-group">
+                                   {" "}
                   <label className="field-label" htmlFor="firstName">
-                    First name
+                                        First name                  {" "}
                   </label>
+                                   {" "}
                   <input
                     id="firstName"
                     name="firstName"
@@ -198,11 +260,15 @@ export default function Checkout() {
                     }}
                     value={formData.first_name}
                   />
+                                 {" "}
                 </div>
+                               {" "}
                 <div className="form-group">
+                                   {" "}
                   <label className="field-label" htmlFor="lastName">
-                    Last name
+                                        Last name                  {" "}
                   </label>
+                                   {" "}
                   <input
                     id="lastName"
                     name="lastName"
@@ -217,13 +283,17 @@ export default function Checkout() {
                     }}
                     value={formData.last_name}
                   />
+                                 {" "}
                 </div>
+                             {" "}
               </div>
-
+                           {" "}
               <div className="form-group">
+                               {" "}
                 <label className="field-label" htmlFor="address">
-                  Address
+                                    Address                {" "}
                 </label>
+                               {" "}
                 <input
                   id="address"
                   name="address"
@@ -239,12 +309,16 @@ export default function Checkout() {
                   value={formData.address}
                   required
                 />
+                             {" "}
               </div>
-
+                           {" "}
               <div className="form-group">
+                               {" "}
                 <label className="field-label" htmlFor="area">
-                  Area / locality (optional)
+                                    Area / locality (optional)              
+                   {" "}
                 </label>
+                               {" "}
                 <input
                   id="area"
                   name="area"
@@ -259,17 +333,23 @@ export default function Checkout() {
                   }}
                   value={formData.area}
                 />
+                               {" "}
                 <p className="field-helper">
-                  Start typing and pick your area: the city and postal code fill
-                  in for you.
+                                    Start typing and pick your area: the city
+                  and postal code fill                   in for you.            
+                     {" "}
                 </p>
+                             {" "}
               </div>
-
+                           {" "}
               <div className="form-row-two">
+                               {" "}
                 <div className="form-group">
+                                   {" "}
                   <label className="field-label" htmlFor="city">
-                    City
+                                        City                  {" "}
                   </label>
+                                   {" "}
                   <input
                     id="city"
                     name="city"
@@ -284,11 +364,16 @@ export default function Checkout() {
                     value={formData.city}
                     required
                   />
+                                 {" "}
                 </div>
+                               {" "}
                 <div className="form-group">
+                                   {" "}
                   <label className="field-label" htmlFor="postalCode">
-                    Postal code (optional)
+                                        Postal code (optional)                
+                     {" "}
                   </label>
+                                   {" "}
                   <input
                     id="postalCode"
                     name="postalCode"
@@ -302,14 +387,19 @@ export default function Checkout() {
                     }}
                     value={formData.postalCode}
                   />
-                  <p className="field-helper">Five digits, e.g. 75300.</p>
+                                   {" "}
+                  <p className="field-helper">Five digits, e.g. 75300.</p>     
+                           {" "}
                 </div>
+                             {" "}
               </div>
-
+                           {" "}
               <div className="form-group">
+                               {" "}
                 <label className="field-label" htmlFor="whatsapp">
-                  WhatsApp number
+                                    WhatsApp number                {" "}
                 </label>
+                               {" "}
                 <input
                   id="whatsapp"
                   name="whatsapp"
@@ -325,41 +415,60 @@ export default function Checkout() {
                   }}
                   value={formData.whatsappNo}
                 />
+                               {" "}
                 <p className="field-helper">
-                  For delivery updates and the rider. A Pakistani mobile, e.g.
-                  0300 1234567 or +92 300 1234567.
+                                    For delivery updates and the rider. A
+                  Pakistani mobile, e.g.                   0300 1234567 or +92
+                  300 1234567.                {" "}
                 </p>
+                             {" "}
               </div>
+                         {" "}
             </section>
-
-            {/* Shipping Method Section */}
+                        {/* Shipping Method Section */}           {" "}
             <section className="checkout-card">
-              <h2 className="section-heading">Shipping method</h2>
+                            <h2 className="section-heading">Shipping method</h2>
+                           {" "}
               <div className="option-box selected">
+                               {" "}
                 <div className="option-header">
+                                   {" "}
                   <div className="radio-title-group">
+                                       {" "}
                     <input
                       type="radio"
                       name="shipping"
                       defaultChecked
                       className="native-radio"
                     />
+                                       {" "}
                     <div>
-                      <div className="option-title">Standard delivery</div>
-                      <div className="option-subtitle">2–4 working days</div>
+                                           {" "}
+                      <div className="option-title">Standard delivery</div>     
+                                     {" "}
+                      <div className="option-subtitle">2–4 working days</div>   
+                                     {" "}
                     </div>
+                                     {" "}
                   </div>
-                  <span className="option-price">PKR 300</span>
+                                   {" "}
+                  <span className="option-price">PKR 300</span>             
+                   {" "}
                 </div>
+                             {" "}
               </div>
+                         {" "}
             </section>
-
+                       {" "}
             <section className="checkout-card">
-              <h2 className="section-heading">Payment</h2>
-
+                            <h2 className="section-heading">Payment</h2>       
+                   {" "}
               <div className="payment-options-list">
+                               {" "}
                 <label className="option-box clickable">
+                                   {" "}
                   <div className="radio-title-group align-top">
+                                       {" "}
                     <input
                       type="radio"
                       name="payment"
@@ -368,58 +477,125 @@ export default function Checkout() {
                       defaultChecked
                       className="native-radio"
                     />
+                                       {" "}
                     <div>
-                      <div className="option-title">Cash on delivery</div>
+                                           {" "}
+                      <div className="option-title">Cash on delivery</div>     
+                                     {" "}
                       <div className="option-description">
-                        Pay the rider in cash when your order arrives. Nothing
-                        is paid now — please keep the exact amount ready.
+                                                Pay the rider in cash when your
+                        order arrives. Nothing                         is paid
+                        now — please keep the exact amount ready.              
+                               {" "}
                       </div>
+                                         {" "}
                     </div>
+                                     {" "}
                   </div>
+                                 {" "}
                 </label>
+                             {" "}
               </div>
+                         {" "}
             </section>
-
-            {/* Submit Action */}
+                        {/* Submit Action */}           {" "}
             <div className="submit-section">
-              <p className="error">{mutation.isError&&mutation.error.message}</p>
-              <button type="submit" disabled={mutation.isPending} className="complete-order-btn">
-                Complete order
-              </button>
-
-              <p className="submit-note">
-                Placing the order holds the stock for you. You pay the rider in
-                cash when it arrives; nothing is taken online.
+                           {" "}
+              <p className="error">
+                                {mutation.isError && mutation.error.message}   
+                         {" "}
               </p>
+                           {" "}
+              <button
+                type="submit"
+                disabled={mutation.isPending}
+                className="complete-order-btn"
+              >
+                                Complete order              {" "}
+              </button>
+                           {" "}
+              <p className="submit-note">
+                                Placing the order holds the stock for you. You
+                pay the rider in                 cash when it arrives; nothing
+                is taken online.              {" "}
+              </p>
+                         {" "}
             </div>
+                     {" "}
           </form>
+                   {" "}
           <aside className="desktop-summary-column">
+                       {" "}
             <div className="checkout-card sticky-summary">
-              <h2 className="section-heading">Your order</h2>
-
-              <div className="summary-product-row">
+                            <h2 className="section-heading">Your order</h2>     
+                     {" "}
+           {bool ? (<div className="summary-product-row">
+                               {" "}
                 <div className="summary-product-info">
+                                   {" "}
                   <div className="summary-img-wrapper">
+                                       {" "}
                     <img
                       src={data?.Product[0]?.pic}
                       alt="Skmei 2271 Dual Time Watch"
                       className="summary-img"
                     />
-                    <span className="summary-qty-badge">{Quantity}</span>
+                                       {" "}
+                    <span className="summary-qty-badge">{Quantity}</span>       
+                             {" "}
                   </div>
+                                   {" "}
                   <span className="summary-product-title">
-                    {data?.Product[0]?.name}
+                                        {data?.Product[0]?.name}               
+                     {" "}
                   </span>
+                                 {" "}
                 </div>
+                               {" "}
                 <span className="summary-product-price">
-                  PKR {data?.Product[0]?.price}
+                                    PKR {data?.Product[0]?.price}             
+                   {" "}
                 </span>
-              </div>
-
-              <Summary Product={data?.Product[0]} />
+                             {" "}
+              </div>):(Array.isArray(cart)&&cart.map((e)=>{
+                return (<div className="summary-product-row">
+                               {" "}
+                <div className="summary-product-info">
+                                   {" "}
+                  <div className="summary-img-wrapper">
+                                       {" "}
+                    <img
+                      src={e.pic}
+                      alt="Skmei 2271 Dual Time Watch"
+                      className="summary-img"
+                    />
+                                       {" "}
+                    <span className="summary-qty-badge">{e.Quantity}</span>       
+                             {" "}
+                  </div>
+                                   {" "}
+                  <span className="summary-product-title">
+                                        {e.name}               
+                     {" "}
+                  </span>
+                                 {" "}
+                </div>
+                               {" "}
+                <span className="summary-product-price">
+                                    PKR {e.price}             
+                   {" "}
+                </span>
+                             {" "}
+              </div>)
+              })) }   
+                           {bool ? <Summary Product={data?.Product[0]} /> : <Summary Product={AllProductSumPrice}/> }         
+               {" "}
             </div>
+                     {" "}
           </aside>
+                 {" "}
         </div>
+             {" "}
       </div>
     );
   }

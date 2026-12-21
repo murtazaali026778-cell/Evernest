@@ -1,0 +1,83 @@
+.checkout-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: rgba(250, 246, 241, 0.96);
+  border-top: 1px solid rgba(120, 53, 15, 0.16);
+  box-shadow: 0 -1px 6px rgba(69, 39, 19, 0.08);
+  backdrop-filter: blur(6px);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.checkout-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.checkout-count {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7c5c43;
+}
+
+.checkout-subtotal {
+  font-size: 18px;
+  font-weight: 600;
+  color: #3b2516;
+}
+
+.checkout-btn {
+  width: 100%;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fdfaf6;
+  background-color: #6b4226;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.checkout-btn:hover:not(:disabled) {
+  background-color: #53321b;
+}
+
+.checkout-btn:focus-visible {
+  outline: 2px solid #6b4226;
+  outline-offset: 2px;
+}
+
+.checkout-btn:disabled {
+  background-color: #d6c7b8;
+  color: #8c7561;
+  cursor: not-allowed;
+}
+
+@media (min-width: 640px) {
+  .checkout-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+  }
+
+  .checkout-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .checkout-btn {
+    width: auto;
+  }
+}

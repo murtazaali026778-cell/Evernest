@@ -8,6 +8,11 @@ padding: 10px;
 letter-spacing: -0.5px;
 color: #0d182d;
 }
+.mainPage{
+  margin-top: 70px;
+  margin-bottom: 100vh;
+  padding: 30px;
+}
 .cart-item {
   margin-top: 70px;
   display: flex;
@@ -82,7 +87,10 @@ color: #0d182d;
   align-items: center;
   margin-top: 16px;
 }
-
+.cross{
+  cursor: pointer;
+  
+}
 .quantity-selector {
   display: inline-flex;
   align-items: center;

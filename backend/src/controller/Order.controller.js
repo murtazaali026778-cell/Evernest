@@ -29,7 +29,7 @@ const Order = asyncHandler(async (req, res) => {
       });
      
     }
-     ProductIds.push(ProductId.id);
+     ProductIds.push(Number(ProductId.id));
   }
 
   const FoundProducts = await ProductModel.find({ id: { $in: ProductIds } });

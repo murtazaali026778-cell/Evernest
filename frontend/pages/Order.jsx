@@ -5,6 +5,7 @@ import { getSpecificProduct } from '../queryoptions/Queries'
 import ProductOrder from '../components/ProductOrder'
 
 const Order = () => {
+  
 
   const {item} = useParams()
   const Product ={
@@ -57,7 +58,7 @@ const Order = () => {
         <div className="order-content-grid">
           
           {/* Left Column: Order Items */}
-          
+          <ProductOrder />
         
          
 

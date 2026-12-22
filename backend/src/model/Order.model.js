@@ -26,7 +26,7 @@ const InformationSchema = new mongoose.Schema({
     required:true
   },
   whatsAppNumber:{
-    type:Number,
+    type:String,
     required:true
   },
   PostalCode:{
@@ -42,6 +42,9 @@ const Order = new mongoose.Schema({
     id:{
     type:Number,
     unique:true
+  },
+  TotalAmount:{
+    type:Number
   },
   Products:[{
    Product: {

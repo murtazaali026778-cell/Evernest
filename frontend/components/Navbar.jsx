@@ -79,9 +79,12 @@ const Navbar = () => {
             <Search size={20} strokeWidth={2.5} />
           </button>
           </Link>
-            <button className="icon-btn" aria-label="Search">
+          <Link to={'/cart'}>            <button className="icon-btn" aria-label="Search">
             <ShoppingCart size={20} strokeWidth={2.5} />
+           
+
           </button>
+           </Link>
         </div>
        
       </nav>

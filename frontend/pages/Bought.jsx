@@ -22,15 +22,19 @@ const Bought = () => {
   const [Count, setCount] = useState(1);
   const [Open, setOpen] = useState(false )
   const {id} = useParams()
-   const existingCart = localStorage.getItem('Cart');
-  const parsed = existingCart ? JSON.parse(existingCart) : [];
-  let paramLink;
- 
- if (Array.isArray(parsed)&&parsed.length != 0)   paramLink = parsed.map(item =>item.id).join('-')
+  const parsed = JSON.parse(localStorage.getItem('Cart'))
 
 
 const { data, isError, isPending ,error} = getSpecificProduct(id);
 const navigate = useNavigate()
+
+  
+  function CountSaver(){
+    const StringifyQuantity = JSON.stringify(Count)
+    localStorage.setItem("count",StringifyQuantity)
+    navigate(`/checkout/${id}`)
+  }
+
   useEffect(() => {
     window.scrollTo({
       top: 0,
@@ -38,7 +42,7 @@ const navigate = useNavigate()
       behavior: 'instant',
     });
   }, []);
-const addObjectForShop = (check) => {
+const addObjectForShop = () => {
   let cart = [];
 
   
@@ -61,15 +65,11 @@ const addObjectForShop = (check) => {
 
   localStorage.setItem('Cart', JSON.stringify(cart));
 
-  
-  if (check !== 'cart') {
-    navigate(`/checkout/${id}`);
-  } else {
     setOpen(true);
     setTimeout(() => {
       setOpen(false);
     }, 3000);
-  }
+  
 };
 
 
@@ -154,7 +154,7 @@ const addObjectForShop = (check) => {
                   </button>
                 </div>
 
-                <button type="button" className="add-to-cart-btn" onClick={()=>addObjectForShop('cart')}>
+                <button type="button" className="add-to-cart-btn" onClick={addObjectForShop}>
                   <ShoppingCart className="w-4 h-4" />
                   <span>Add to cart</span>
                 </button>

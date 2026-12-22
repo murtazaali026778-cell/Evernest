@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import './HeroSpotlight.css';
 
-
-
+import forza from '../src/assets/forza.png'
+import sport from '../src/assets/sports.png'
+import Tumbler from '../src/assets/Tumbler.png'
 
 
 export default function HeroSpotlight() {
@@ -10,32 +11,35 @@ export default function HeroSpotlight() {
   const slides = [
   {
     id: 1,
-    tag: 'SPOTLIGHT · HYDROFLOW',
-    title: 'HydroFlow 40oz',
-    description: 'HYDROFLOW – Insulated Stainless Steel Tumbler with Handle. In stock now.',
+    tag: 'SPOTLIGHT · FORZA',
+    title: 'Forza Sports Water Bottle',
+    description: 'FORZA – Durable matte black sports water bottle built for training, turf, and field hydration. Fast-flow cap and lightweight grip.',
     primaryBtn: 'Shop this tumbler',
     secondaryBtn: 'All HydroFlow tumblers',
-    image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1400&q=80',
+    // image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1400&q=80',
+    
+    image:forza,
     alt: 'Insulated stainless steel water bottle'
   },
   {
     id: 2,
-    tag: 'NEW ARRIVAL · THERMOPRO',
-    title: 'ThermoPro 32oz',
-    description: 'THERMOPRO – Double-Wall Vacuum Flask. Keeps drinks ice cold for 24 hours.',
-    primaryBtn: 'Shop this bottle',
+    tag: 'COURT READY · INSULATED',
+    title: 'Matte Red Insulated Sports Bottle',
+    description: 'Double-wall insulated water bottle with a carry-loop lid, built to keep your drinks cold through tennis matches, workouts, and sunny court sessions',
+    primaryBtn: 'Shop Red Bottle',
     secondaryBtn: 'All ThermoPro bottles',
-    image: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=1400&q=80',
+    // image: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=1400&q=80',
+    image:sport,
     alt: 'Matte black insulated water flask'
   },
   {
     id: 3,
-    tag: 'BESTSELLER · PURESIP',
-    title: 'PureSip Glass 24oz',
-    description: 'PURESIP – Borosilicate Glass Bottle with Protective Silicone Sleeve.',
+    tag: 'EVERYDAY · INSULATED TUMBLER',
+    title: 'Blush Pink Tumbler',
+    description: 'Insulated tumbler with a handle and reusable straw—keeps drinks cold all day.',
     primaryBtn: 'Shop this bottle',
     secondaryBtn: 'All PureSip collection',
-    image: 'https://images.unsplash.com/photo-1589365278144-c9e705f843ba?auto=format&fit=crop&w=1400&q=80',
+    image: Tumbler,
     alt: 'Minimalist glass water bottle'
   }
 ];
@@ -81,7 +85,7 @@ export default function HeroSpotlight() {
 
           <div className="hero-actions">
             <button className="btn-primary">{currentSlide.primaryBtn}</button>
-            <button className="btn-secondary">{currentSlide.secondaryBtn}</button>
+     
           </div>
         </div>
 

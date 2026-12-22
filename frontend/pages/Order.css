@@ -1,4 +1,15 @@
-/* Page Wrapper & Reset */
+
+.ConfirmButtonBox{
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  margin-top: 40px;
+  
+}
+.ConfirmButtonBox button:hover {
+  background-color: #705b39;
+  padding: 20px 10px;
+}
 .order-success-wrapper {
   background-color: #f8f5ef;
   color: #162436;
@@ -186,6 +197,9 @@
   gap: 14px;
   min-width: 0;
 }
+
+/* From Uiverse.io by Cornerstone-04 */ 
+
 
 .order-img-wrapper {
   width: 70px;

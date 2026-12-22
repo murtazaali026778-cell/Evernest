@@ -5,10 +5,12 @@ import Summary from "../components/Summary";
 import { useState } from "react";
 import EmptyCart from "../components/EmptyCart";
 import { getSpecificProduct, SubmitFormData } from "../queryoptions/Queries";
-import Loader from "../components/loader";
 
+import MobileSummary from "../components/MobileSummary";
+import Loader from '../components/loader'
 
 export default function Checkout() {
+  
  
   const { checkout } = useParams();
    let ArrayOfIds =  checkout? checkout.split('-') : []
@@ -29,24 +31,27 @@ export default function Checkout() {
     whatsappNo: 0,
   });
  const cart = JSON.parse(localStorage.getItem("Cart")) || [];
-console.log(cart);
+
 
 const AllProductSumPrice = {
   price: cart.reduce((pehla, dosra) => pehla + Number(dosra.price), 0)
 };
 
-
-  
   let ids = [];
 
-  if (bool) {
+  if (!bool) {
+    
+    
     let newArray = cart?.map((e) => ({
       Quantity: Number(e.Quantity),
       id: Number(e.id),
     }));
-
+    console.log('newArray',newArray);
+    
     ids.push(...newArray);
+    
   } else {
+   
     ids.push(
       {
         Quantity: Number(Quantity),
@@ -55,9 +60,7 @@ const AllProductSumPrice = {
     );
   }
   
-    const Product = {
-      shipping:200
-    }
+    
   const payload = {
       
       
@@ -75,6 +78,8 @@ const AllProductSumPrice = {
     }
   const HandleSubmit = (e) => {
     e.preventDefault();
+    console.log('Payload',payload);
+    
     mutation.mutate(payload, {
       onSuccess: () => {
         navigate(`/order/${checkout}`);
@@ -84,6 +89,7 @@ const AllProductSumPrice = {
    
     
   useEffect(() => {
+    
     window.scrollTo({
       top: 0,
       left: 0,
@@ -100,11 +106,17 @@ const AllProductSumPrice = {
   if (isError) {
     return <p>{error.message}</p>;
   }
+  if (isPending && bool) {
+    return(<Loader />)
+  }
 
   if (checkout) {
     return (
+   
       <div className="checkout-page-wrapper">
                {" "}
+        {console.log(data)
+        }
         <div className="checkout-grid">
                    {" "}
           <details className="mobile-summary-accordion">
@@ -140,7 +152,7 @@ const AllProductSumPrice = {
                        {" "}
             <div className="mobile-summary-content">
                            {" "}
-              <div className="summary-product-row">
+              {bool ? (<div className="summary-product-row">
                                {" "}
                 <div className="summary-product-info">
                                    {" "}
@@ -165,34 +177,38 @@ const AllProductSumPrice = {
                                {" "}
                 <span className="summary-product-price">{data?.Product[0].price}</span> 
                            {" "}
-              </div>
-                           {" "}
-              <div className="summary-breakdown">
+              </div>):(Array.isArray(cart)&&cart.map((e)=>{
+                return (<div className="summary-product-row">
                                {" "}
-                <div className="breakdown-row">
-                                    <span>Subtotal</span>                 {" "}
-                  <span>PKR {data?.Product[0]?.price}</span>               {" "}
+                <div className="summary-product-info">
+                                   {" "}
+                  <div className="summary-img-wrapper">
+                                       {" "}
+                    <img
+                      src={e.pic}
+                      alt="Skmei 2271 Dual Time Watch"
+                      className="summary-img"
+                    />
+                                       {" "}
+                    <span className="summary-qty-badge">1</span>               
+                     {" "}
+                  </div>
+                                   {" "}
+                  <span className="summary-product-title">
+                                        {e.name}               
+                     {" "}
+                  </span>
+                                 {" "}
                 </div>
                                {" "}
-                <div className="breakdown-row">
-                                    <span>Shipping</span>                 {" "}
-                  <span>{Product.shipping}</span>               {" "}
-                </div>
-                               {" "}
-                <div className="breakdown-subtext">Standard delivery</div>     
-                       {" "}
-              </div>
+                <span className="summary-product-price">{e.price}</span> 
+                           {" "}
+              </div>)
+             
+              })) }
+             {bool ? <MobileSummary Product={data?.Product[0]}/>:<MobileSummary Product={AllProductSumPrice}/>}
                            {" "}
-              <div className="summary-total-row">
-                                <span className="total-label">Total</span>     
-                         {" "}
-                <span className="total-amount">
-                                    PKR{" "}
-                  {data?.Product[0]?.price + Product.shipping}              
-                   {" "}
-                </span>
-                             {" "}
-              </div>
+              
                          {" "}
             </div>
                      {" "}

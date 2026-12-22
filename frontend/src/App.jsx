@@ -17,6 +17,7 @@ import Order from '../pages/Order'
 import AboutSection from '../pages/About'
 import NotFound from '../pages/NotFound'
 import Cart from '../pages/Cart'
+import ThankYouCard from '../pages/Thanks'
 
 
 const Layout = () =>{
@@ -43,6 +44,7 @@ const App = () => {
     <Route path='/policies/termsandconditions' element={<Terms />} />
     <Route path='/product/:id' element={<Bought />} />
     <Route path='/checkout/:checkout?' element={<Checckout />} />
+    <Route path='/thankyou' element={<ThankYouCard />} />
     <Route path='/contact' element={<Contact />} />
     <Route path='/shop' element={<AllProduct />} />
    <Route path='/order/:item' element={<Order />} />

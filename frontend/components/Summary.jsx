@@ -1,7 +1,10 @@
 
 
 const Summary = ({Product}) => {
+
   return (
+    
+    
   <>  <div className="summary-breakdown">
               <div className="breakdown-row">
                 <span>Subtotal</span>
@@ -16,7 +19,7 @@ const Summary = ({Product}) => {
 
             <div className="summary-total-row">
               <span className="total-label">Total</span>
-              <span className="total-amount">PKR {300+Product.price}</span>
+              <span className="total-amount">PKR {300+Product?.price}</span>
             </div></>
   )
 }

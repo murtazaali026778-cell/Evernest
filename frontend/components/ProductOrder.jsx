@@ -41,7 +41,7 @@ const ProductOrder = ({Product,Quantity,Pic,Name,Price,Id}) => {
                   <div className="order-item-details">
                     <h3 className="order-item-name">{Name}</h3>
                    
-                    <p className="order-item-qty">Quantity {Quantity}</p>
+                   
                   </div>
                 </div>
                 <span className="order-item-price">PKR {Price}</span>

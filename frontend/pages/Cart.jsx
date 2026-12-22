@@ -11,6 +11,13 @@ const Cart = () => {
 
   const navigate = useNavigate()
   let Cart = JSON.parse(localStorage.getItem("Cart"));
+  if (!Cart) {
+     return (
+    <>
+      <EmptyCart />
+    </>
+  );
+  }
   let subtotalArray = Cart.map(e => e.price)
   let subtotall
   const ids = Cart.map(e => e.id).join('-')
@@ -33,11 +40,7 @@ const Cart = () => {
       </div>
     );
   }
-  return (
-    <>
-      <EmptyCart />
-    </>
-  );
+ 
 };
 
 export default Cart;

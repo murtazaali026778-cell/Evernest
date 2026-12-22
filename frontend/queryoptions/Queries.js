@@ -21,9 +21,8 @@ export const SortedProducts = (PTR,type) =>{
   })
 }
 
-export const getSpecificProduct = (id,bool) =>{
- 
-  
+export const getSpecificProduct = (id,bool=true) =>{
+  console.log(!!id,bool)
   return useQuery({
   queryKey: ["SpecificProduct",id],
   queryFn: ()=> {
@@ -33,6 +32,7 @@ export const getSpecificProduct = (id,bool) =>{
 }
 
 export const SubmitFormData = () =>{
+  
   return useMutation({
     mutationFn :  HandleDatafromForm
   })

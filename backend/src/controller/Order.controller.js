@@ -4,14 +4,16 @@ import { ProductModel } from "../model/Product.moodel.js";
 
 const Order = asyncHandler(async (req, res) => {
   const { Information, id } = req.body;
-
+  
+  
+  
   if (!Array.isArray(id) || id.length === 0) {
     return res.status(400).json({
       message: "Give Product ids",
       success: false,
     });
   }
-  if (!Information ) {
+  if (!Information || typeof Information !== "object" || Array.isArray(Information) ) {
     return res.status(400).json({
       message: "Plz Provide Information",
       success: false,
@@ -23,7 +25,7 @@ const Order = asyncHandler(async (req, res) => {
     const Quantity = Number(ProductId?.Quantity);
 
     if (!Quantity || !isFinite(Quantity) || Quantity < 1) {
-      return res.status(404).json({
+      return res.status(400).json({
         message: "Quantity must be valid ",
         success: false,
       });
@@ -31,19 +33,20 @@ const Order = asyncHandler(async (req, res) => {
     }
      ProductIds.push(ProductId.id);
   }
+  
+  
 
   const FoundProducts = await ProductModel.find({ id: { $in: ProductIds } });
-  if (!FoundProducts) {
-    return res.status(404).json({
-      message: "Quantity must be valid ",
-      success: false,
-    });
-  }
+  
+
 
   const OrderedProduct = new Map();
   for (const Product of FoundProducts) {
     OrderedProduct.set(Product.id, Product);
   }
+
+  console.log(OrderedProduct);
+  
   const Products = [];
   let TotalAmount = 0;
   for (const Tanzeela of id) {
@@ -59,12 +62,14 @@ const Order = asyncHandler(async (req, res) => {
     TotalAmount += FoundProduct.price * Tanzeela.Quantity;
 
     Products.push({
-         Product: FoundProduct._id,
+     Product: FoundProduct._id,
       price: FoundProduct.price,
       Quantity: Tanzeela.Quantity,
       name: FoundProduct.name,
     });
   }
+ 
+  
 
 
 
@@ -72,9 +77,12 @@ const Order = asyncHandler(async (req, res) => {
   for (const data in Information) {
     if (data != undefined) StoreInformation[data] = Information[data];
   }
+  console.log(`StoredInformation:${StoreInformation}`);
+  
   const ProductOrder = await OrderModel.create({
     id: Date.now(),
     Products,
+    TotalAmount:TotalAmount,
     Shipping: "pending",
     Information: StoreInformation,
   });
@@ -88,6 +96,7 @@ const Order = asyncHandler(async (req, res) => {
   return res.status(200).json({
     message: "Order is Registered",
     ProductOrder,
+
   });
 });
 

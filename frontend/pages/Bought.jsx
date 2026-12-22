@@ -72,6 +72,7 @@ const addObjectForShop = () => {
   
 };
 
+
   const trustBadges = [
     {
       id: 'cod',
@@ -161,7 +162,7 @@ const addObjectForShop = () => {
 
              
               
-              <button type="button" onClick={CountSaver} className="buy-now-btn">
+              <button type="button" onClick={()=>addObjectForShop('bk')} className="buy-now-btn">
                 Buy it now
               </button>
              

@@ -1,8 +1,11 @@
 import axios from "axios"
 
-
+export const refresh = async() =>{
+  const res = await  axios.get('/api/v1/refresh')
+  return  res.data
+}
 export const signUp = async(credentials) =>{
-  console.log(credentials);
+  
   
   const res = await axios.post('/api/v1/signupAuthar',credentials)
 
@@ -10,7 +13,7 @@ export const signUp = async(credentials) =>{
 }
 
 export const Login = async(credentials) =>{
-  console.log(credentials);
+ 
   
   const res = await axios.post('/api/v1/loginAuthar',credentials)
 

@@ -3,7 +3,7 @@ import { fetchNewArrivals } from "../API/ProductAPI";
 import { arrangeProduct } from "../API/ProductAPI";
 import { fetchSpecificProduct } from '../API/ProductAPI';
 import { HandleDatafromForm } from "../API/OrderAPI";
-import { Login, signUp } from "../API/AuthAPI";
+import { Login, refresh, signUp } from "../API/AuthAPI";
 
 export const NewArrivalProducts = () =>{
   return useQuery({
@@ -49,7 +49,12 @@ export const  LoginUser = () =>{
   })
 
 }
-
+export const refreshQuery = () =>{
+  return useQuery({
+    queryKey:["AccessToken"],
+    queryFn:refresh
+  })
+}
 export const SubmitFormData = () =>{
   
   return useMutation({

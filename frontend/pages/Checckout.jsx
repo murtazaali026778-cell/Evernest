@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import "./Checkout.css";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams,useNavigate } from "react-router-dom";
 import Summary from "../components/Summary";
 import { useState } from "react";
 import EmptyCart from "../components/EmptyCart";

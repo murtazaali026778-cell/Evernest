@@ -10,7 +10,13 @@
  width: var(--uib-size);
  height: var(--uib-size);
 }
-
+.loaderbox{
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 .newtons-cradle__dot {
  position: relative;
  display: flex;

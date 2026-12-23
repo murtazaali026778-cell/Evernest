@@ -12,7 +12,16 @@ const GenerateToken = (email) =>{
 
   return Token
 }
+const GenerateRefreshToken = (email) =>{
 
+  const Token =  JWT.sign({
+    email
+  },process.env.SECRET,{
+    expiresIn:'15d'
+  })
+
+  return Token
+}
 const AuthSignUp = asyncHandler(async(req,res)=>{
   const {password,email} = req.body
 
@@ -42,7 +51,7 @@ const AuthSignUp = asyncHandler(async(req,res)=>{
 
 
     const AccessToken = GenerateToken(email)
-    const RefreshToken = GenerateToken(email)
+    const RefreshToken = GenerateRefreshToken(email)
     if(!AccessToken || !RefreshToken) {
        return res.status(500).json({
       message:"Internal Server Error",
@@ -94,7 +103,7 @@ const AuthLogin = asyncHandler(async(req,res)=>{
    
   
     const AccessToken = GenerateToken(email)
-    const RefreshToken = GenerateToken(email)
+    const RefreshToken = GenerateRefreshToken(email)
 
      if(!AccessToken || !RefreshToken) {
        return res.status(500).json({
@@ -118,6 +127,8 @@ const AuthLogin = asyncHandler(async(req,res)=>{
 
 const Refresh = asyncHandler(async(req,res)=>{
   const {RefreshToken} = req.cookies
+  console.log(RefreshToken);
+  
   if(!RefreshToken){
        return res.status(404).json({
       message:"Cookie Not Found",
@@ -136,7 +147,7 @@ const Refresh = asyncHandler(async(req,res)=>{
 
    
     const AccessToken = GenerateToken(decoded.email)
-    const refresh = GenerateToken(decoded.email)
+    const refresh = GenerateRefreshToken(decoded.email)
 
      if(!AccessToken || !refresh) {
        return res.status(500).json({

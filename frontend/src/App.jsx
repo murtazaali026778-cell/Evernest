@@ -1,6 +1,6 @@
-import React, { useState } from 'react'
+
 import Navbar from '../components/Navbar'
-import HeroSpotlight from '../components/HeroSpotlight'
+
 import {Routes,Route, Outlet}  from 'react-router-dom'
 import Home from '../pages/Home'
 import ShopFooter from '../components/ShopFooter'
@@ -21,7 +21,17 @@ import Login from '../pages/Login'
 import ThankYouCard from '../pages/Thanks'
 
 import Signup from '../pages/Signup'
+import AddProduct from '../pages/AddProduct'
 
+import AuthContextProvider from '../context/AuthContextProvider'
+
+const SpecificRoutes = () =>{
+  return(
+    <AuthContextProvider>
+      <Outlet />
+    </AuthContextProvider>
+  )
+}
 
 const Layout = () =>{
   return(
@@ -57,6 +67,13 @@ const App = () => {
    </Route>
      <Route path='/signupforadmin'  element={<Signup />} />
      <Route path='/login' element={<Login />} />
+
+
+    <Route element={<SpecificRoutes />}>
+
+      <Route path='/admin' element={<AddProduct/>}/>
+    </Route>
+     
     <Route path='*' element={<NotFound />} />
 
    </Routes>

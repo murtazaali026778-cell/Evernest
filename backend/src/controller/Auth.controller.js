@@ -26,7 +26,7 @@ const AuthSignUp = asyncHandler(async(req,res)=>{
   const AlreadyExist = await AuthModel.findOne({email})
   if(AlreadyExist){
       return res.status(400).json({
-      message:"Already exist",
+      message:"Already exist login to continue",
       success:false
     })
   }
@@ -80,7 +80,7 @@ const AuthLogin = asyncHandler(async(req,res)=>{
     const Data = await AuthModel.findOne({email})
   if(!Data){
       return res.status(400).json({
-      message:"Plz Signup First,",
+      message:"Wrong credentials,",
       success:false
     })
   }

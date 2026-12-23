@@ -3,6 +3,7 @@ import { fetchNewArrivals } from "../API/ProductAPI";
 import { arrangeProduct } from "../API/ProductAPI";
 import { fetchSpecificProduct } from '../API/ProductAPI';
 import { HandleDatafromForm } from "../API/OrderAPI";
+import { Login, signUp } from "../API/AuthAPI";
 
 export const NewArrivalProducts = () =>{
   return useQuery({
@@ -22,13 +23,31 @@ export const SortedProducts = (PTR,type) =>{
 }
 
 export const getSpecificProduct = (id,bool=true) =>{
-  console.log(!!id,bool)
+  
   return useQuery({
   queryKey: ["SpecificProduct",id],
   queryFn: ()=> {
     return fetchSpecificProduct(id)},
   enabled:bool && !!id
 })
+}
+
+export const  SignupUser = () =>{
+  
+  
+  return useMutation({
+    mutationFn:signUp
+  })
+
+}
+
+export const  LoginUser = () =>{
+  
+  
+  return useMutation({
+    mutationFn:Login
+  })
+
 }
 
 export const SubmitFormData = () =>{

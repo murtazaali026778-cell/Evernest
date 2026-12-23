@@ -17,7 +17,10 @@ import Order from '../pages/Order'
 import AboutSection from '../pages/About'
 import NotFound from '../pages/NotFound'
 import Cart from '../pages/Cart'
+import Login from '../pages/Login'
 import ThankYouCard from '../pages/Thanks'
+
+import Signup from '../pages/Signup'
 
 
 const Layout = () =>{
@@ -50,8 +53,10 @@ const App = () => {
    <Route path='/order/:item' element={<Order />} />
    <Route path='/about' element={<AboutSection />} />
    <Route path='/cart' element={<Cart />} />
+  
    </Route>
-    
+     <Route path='/signupforadmin'  element={<Signup />} />
+     <Route path='/login' element={<Login />} />
     <Route path='*' element={<NotFound />} />
 
    </Routes>

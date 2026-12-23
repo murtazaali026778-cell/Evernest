@@ -115,8 +115,7 @@ const AllProductSumPrice = {
    
       <div className="checkout-page-wrapper">
                {" "}
-        {console.log(data)
-        }
+       
         <div className="checkout-grid">
                    {" "}
           <details className="mobile-summary-accordion">

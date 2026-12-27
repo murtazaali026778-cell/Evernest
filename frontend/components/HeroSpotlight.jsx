@@ -4,6 +4,7 @@ import './HeroSpotlight.css';
 import forza from '../src/assets/forza.png'
 import sport from '../src/assets/sports.png'
 import Tumbler from '../src/assets/Tumbler.png'
+import { Link } from 'react-router-dom';
 
 
 export default function HeroSpotlight() {
@@ -12,6 +13,7 @@ export default function HeroSpotlight() {
   {
     id: 1,
     tag: 'SPOTLIGHT · FORZA',
+    Link:'/product/1798347725522',
     title: 'Forza Sports Water Bottle',
     description: 'FORZA – Durable matte black sports water bottle built for training, turf, and field hydration. Fast-flow cap and lightweight grip.',
     primaryBtn: 'Shop this tumbler',
@@ -23,6 +25,7 @@ export default function HeroSpotlight() {
   },
   {
     id: 2,
+    Link:'/product/1797337770651',
     tag: 'COURT READY · INSULATED',
     title: 'Matte Red Insulated Sports Bottle',
     description: 'Double-wall insulated water bottle with a carry-loop lid, built to keep your drinks cold through tennis matches, workouts, and sunny court sessions',
@@ -34,6 +37,7 @@ export default function HeroSpotlight() {
   },
   {
     id: 3,
+    Link:'/product/1797337864781',
     tag: 'EVERYDAY · INSULATED TUMBLER',
     title: 'Blush Pink Tumbler',
     description: 'Insulated tumbler with a handle and reusable straw—keeps drinks cold all day.',
@@ -62,7 +66,7 @@ export default function HeroSpotlight() {
  return (
     <section className="hero-spotlight">
       
-      {/* Yahan 'key={currentIndex}' lagane se image change par animation dobara chalegi */}
+     
       <div className="hero-image-wrapper animate-fade-in" key={`img-${currentIndex}`}>
         <img
           src={currentSlide.image}
@@ -72,7 +76,7 @@ export default function HeroSpotlight() {
         <div className="hero-gradient-overlay"></div>
       </div>
 
-      {/* Main Content Container */}
+     
       <div className="hero-content-container">
         <div className="hero-text-block animate-fade-in" key={`text-${currentIndex}`}>
           <div className="hero-eyebrow">
@@ -84,7 +88,9 @@ export default function HeroSpotlight() {
           <p className="hero-description">{currentSlide.description}</p>
 
           <div className="hero-actions">
+            <Link to={currentSlide.Link}>
             <button className="btn-primary">{currentSlide.primaryBtn}</button>
+            </Link>
      
           </div>
         </div>

@@ -2,6 +2,7 @@ import { asyncHandler } from "../utils/AsyncHandler.js";
 import { OrderModel } from "../model/Order.model.js";
 import { ProductModel } from "../model/Product.moodel.js";
 
+
 const Order = asyncHandler(async (req, res) => {
   const { Information, id } = req.body;
   
@@ -45,7 +46,7 @@ const Order = asyncHandler(async (req, res) => {
     OrderedProduct.set(Product.id, Product);
   }
 
-  console.log(OrderedProduct);
+  
   
   const Products = [];
   let TotalAmount = 0;
@@ -60,11 +61,11 @@ const Order = asyncHandler(async (req, res) => {
     }
 
     TotalAmount += FoundProduct.price * Tanzeela.Quantity;
-
     Products.push({
      Product: FoundProduct._id,
       price: FoundProduct.price,
       Quantity: Tanzeela.Quantity,
+      pic:FoundProduct.pic,
       name: FoundProduct.name,
     });
   }
@@ -104,6 +105,8 @@ const Order = asyncHandler(async (req, res) => {
 
 
 const ReadOrders = asyncHandler(async (req, res) => {
+  console.log("I am here");
+  
   const { limit, page } = req.query;
   const skip = (Number(page) - 1) * Number(limit);
   const Orders = await OrderModel.find()
@@ -119,14 +122,15 @@ const ReadOrders = asyncHandler(async (req, res) => {
 
 let DeleteCompletedOrder = asyncHandler(async (req, res) => {
   const { id } = req.params;
-
-  const Order = OrderModel.findOneAndDelete({
+ 
+  
+  const Order = await  OrderModel.findOneAndDelete({
     id,
   });
-
+  
   if (!Order) {
-    return res.status(400).json({
-      message: "Internal Server Error",
+    return res.status(404).json({
+      message: "Not found",
       success: false,
     });
   }
@@ -141,6 +145,7 @@ let CompleteOrder = asyncHandler(async (req, res) => {
   const { id } = req.params;
   const { Shipping } = req.body;
 
+  
   if (!id) {
     return res.status(400).json({
       message: "Pl Provide Id",
@@ -155,6 +160,8 @@ let CompleteOrder = asyncHandler(async (req, res) => {
       $set: { Shipping },
     },
   );
+  
+  
   if (!updateOrder) {
     return res.status(404).json({
       message: "Product not Found",
@@ -162,7 +169,7 @@ let CompleteOrder = asyncHandler(async (req, res) => {
     });
   }
   return res.status(200).json({
-    message: "Order Updated Successfully",
+    message: "Order State  Updated Successfully",
     success: true,
   });
 });

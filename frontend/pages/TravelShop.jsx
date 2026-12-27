@@ -4,7 +4,7 @@ import './Travel.css'
 const TravelShop = () => {
   let product = []
   return (
-   <ShopPage page='Travel Bottles Category Page' type='travel' />
+   <ShopPage page='Travel Bottles Category Page' type='travel' admin={false} />
   )
 }
 

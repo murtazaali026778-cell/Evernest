@@ -4,7 +4,7 @@ import { SortedProducts } from "../queryoptions/Queries";
 import Loader from "./loader";
 
 
-const ShopPage = ({ page, type }) => {
+const ShopPage = ({ page, type,admin }) => {
 
   const [PTR, setPTR] = useState("");
 
@@ -95,6 +95,7 @@ const Products = data?.pages.flatMap(
         price={p.price}
         image={p.pic}
         id={p.id}
+        admin={admin}
       />
     ))
   )}

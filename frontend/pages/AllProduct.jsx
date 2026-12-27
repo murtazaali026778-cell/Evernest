@@ -1,7 +1,7 @@
 
 import axios from 'axios'
 import ShopPage from '../components/ShopPage'
-import { useQuery } from '@tanstack/react-query'
+
 
 
 const AllProduct = () => {

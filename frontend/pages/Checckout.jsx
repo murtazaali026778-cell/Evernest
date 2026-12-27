@@ -42,8 +42,6 @@ const AllProductSumPrice = {
   let ids = [];
 
   if (!bool) {
-    
-    
     let newArray = cart?.map((e) => ({
       Quantity: Number(e.Quantity),
       id: Number(e.id),

@@ -1,25 +1,24 @@
-import  { useEffect } from 'react'
+
 import { refreshQuery } from '../queryoptions/Queries'
 import { AuthMaincontext } from './AuthContext'
-import { useNavigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import Loader from '../components/loader';
 
 
 
 const AuthContextProvider = ({children }) => {
+  const loction = useLocation()
 
-  const navigate = useNavigate()
   const {data,isError,isPending} = refreshQuery()
-  useEffect(()=>{
-    if (isError&&!isPending) {
-    navigate('/login')
-    }
-  },[isError,navigate])  
+  console.log(status);
+  
+  if (isError && !isPending && loction.pathname !== '/login'&&navigator.onLine) {
+   return <Navigate to={'/login'} />
+  }
+ 
   if (isPending) {
     return(
-     
           <Loader />
-      
     )
   }
 

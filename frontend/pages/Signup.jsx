@@ -31,5 +31,5 @@ export default function Signup() {
 
 
   }
- return (<Form handler={handler} setdata={setdata} usedFor={"Sign up"} mutation={mutation} data={data} error={error}/>)
+ return (<Form Forward={"Log in"} link={'/login'}handler={handler} setdata={setdata} usedFor={"Sign up"} mutation={mutation} data={data} error={error}/>)
 }

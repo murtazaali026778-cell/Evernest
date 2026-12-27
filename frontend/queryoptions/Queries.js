@@ -3,7 +3,7 @@ import { fetchNewArrivals } from "../API/ProductAPI";
 import { arrangeProduct } from "../API/ProductAPI";
 import { fetchSpecificProduct } from '../API/ProductAPI';
 import { HandleDatafromForm } from "../API/OrderAPI";
-import { Login, refresh, signUp } from "../API/AuthAPI";
+import { AddProductFunction, DeleteOrderFuncction, DeleteProductFunction, Login, LogoutFunction, readOrders, refresh, signUp, UpdatedOrder } from "../API/AuthAPI";
 
 export const NewArrivalProducts = () =>{
   return useQuery({
@@ -59,5 +59,46 @@ export const SubmitFormData = () =>{
   
   return useMutation({
     mutationFn :  HandleDatafromForm
+  })
+}
+
+export const AddORProduct = () =>{
+  
+  return useMutation({
+    mutationFn :  AddProductFunction
+  })
+}
+
+export const DeletewProduct = () =>{
+  return useMutation({
+    mutationFn:DeleteProductFunction
+  })
+}
+
+export const ReadOrderQuery = (Token) =>{
+  return useQuery({
+    queryKey:["Orders"],
+    queryFn:({pageParam})=>readOrders(pageParam,Token),
+    getNextPageParam:(last,all)=>{
+          return Array.isArray(last)&& last.length == 20 ? all.length + 1 : undefined
+        }
+  })
+}
+
+export const DeletewOrder = () =>{
+  return useMutation({
+    mutationFn:DeleteOrderFuncction
+  })
+}
+
+export const queryUpdateOrder = () =>{
+  return useMutation({
+    mutationFn:UpdatedOrder
+  })
+}
+
+export const LogoutQuery =  () =>{
+  return useMutation({
+    mutationFn:LogoutFunction
   })
 }

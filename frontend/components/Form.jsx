@@ -1,7 +1,7 @@
 import logo from '../src/assets/logo.png';
 import { Link } from "react-router-dom";
 import { useState } from "react";
-const Form = ({handler,setdata,usedFor,mutation,error,data}) => {
+const Form = ({handler,setdata,usedFor,mutation,Forward,error,link,data}) => {
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -73,7 +73,7 @@ const Form = ({handler,setdata,usedFor,mutation,error,data}) => {
 
         <p className="login-text">
           Already have entered
-         <Link to={'/login'}> Log in</Link>
+         <Link to={link}> {Forward}</Link>
         </p>
          
         <p className="terms">

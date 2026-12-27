@@ -24,11 +24,11 @@ export default function Login() {const [error, seterror] = useState('')
         seterror(error.response?.data?.message)
       },
       onSuccess:()=>{
-        Navigate('/')
+        Navigate('/admin')
       }
     })
 
 
   }
- return (<Form handler={handler} setdata={setdata} usedFor={"Log in"} mutation={mutation} data={data} error={error}/>)
+ return (<Form Forward={"Sign Up"} link={'/signupforadmin'} handler={handler} setdata={setdata} usedFor={"Log in"} mutation={mutation} data={data} error={error}/>)
 }

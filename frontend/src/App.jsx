@@ -24,11 +24,22 @@ import Signup from '../pages/Signup'
 import AddProduct from '../pages/AddProduct'
 
 import AuthContextProvider from '../context/AuthContextProvider'
+import AdminDashboard from '../pages/Asmindashboard'
+import Sidebar from '../components/Sidebar'
+import AuthorProducts from '../pages/AuthorProducts'
+import AdminOrders from '../pages/AdminOrders'
+import OfflineBanner from '../components/Offline'
 
 const SpecificRoutes = () =>{
   return(
     <AuthContextProvider>
-      <Outlet />
+   <div className="layout">
+  <Sidebar />
+  <main className="content-area">
+    <Outlet />
+  </main>
+</div>
+
     </AuthContextProvider>
   )
 }
@@ -43,7 +54,9 @@ const Layout = () =>{
   )
 }
 const App = () => {
-  
+  if (!navigator.onLine) {
+    return (<OfflineBanner />)
+  }
   return (
    <>
   
@@ -70,8 +83,9 @@ const App = () => {
 
 
     <Route element={<SpecificRoutes />}>
-
-      <Route path='/admin' element={<AddProduct/>}/>
+      <Route path='/adminProducts' element={<AuthorProducts /> } />
+      <Route path='/admin/:id?' element={<AdminDashboard/>}/>
+      <Route path='/orderstodeliver' element={<AdminOrders/>}/>
     </Route>
      
     <Route path='*' element={<NotFound />} />

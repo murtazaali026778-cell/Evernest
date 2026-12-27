@@ -53,6 +53,7 @@ const Order = new mongoose.Schema({
   },price:{ type:Number},
   Quantity:{type:Number},
   name:{ type:String},
+  pic:{type:String}
   }],
  
   Shipping:{

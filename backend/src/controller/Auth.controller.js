@@ -127,7 +127,7 @@ const AuthLogin = asyncHandler(async(req,res)=>{
 
 const Refresh = asyncHandler(async(req,res)=>{
   const {RefreshToken} = req.cookies
-  console.log(RefreshToken);
+  
   
   if(!RefreshToken){
        return res.status(404).json({

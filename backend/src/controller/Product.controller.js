@@ -4,22 +4,31 @@ import { ProductModel } from "../model/Product.moodel.js";
 import fs from 'fs'
 const AddProduct = asyncHandler(async (req, res) => {
   const { name, type, price, IsNewArrival } = req.body;
-  const pic = req.file.path;
+  
+  
+ const pic = req.file.path
 
-  if (
-    !name ||
-    !type ||
-    !price ||
-    !IsNewArrival ||
-    [name, type, price, IsNewArrival].some((f) => {
-      f.trim === "";
-    })
-  ) {
-    return res.status(400).json({
-      message: "Plz provide Full details",
-      success: false,
-    });
-  }
+
+  
+  
+  
+const parsedPrice = Number(price);
+const isNew = IsNewArrival === true || IsNewArrival === 'true';
+const isValidBoolean = typeof IsNewArrival === 'boolean' || IsNewArrival === 'true' || IsNewArrival === 'false';
+
+if (
+  typeof name !== 'string' || !name.trim() ||
+  typeof type !== 'string' || !type.trim() ||
+  price === '' || price === null || !Number.isFinite(parsedPrice) || parsedPrice < 0 ||
+  !isValidBoolean
+) {
+  return res.status(400).json({
+    message: "Please provide valid product details.",
+    success: false,
+  });
+}
+
+
   const Pic = await cloudinary.uploader.upload(pic);
    fs.promises.unlink(pic)
   const Link = Pic.secure_url;

@@ -16,7 +16,7 @@ export default function OrderDetailsCard({
 }) {
 
   
-  const isComplete = shippingState === "Success";
+  const isComplete = shippingState === "complete";
 
   const totalItems = items.reduce((sum, item) => sum + item.Quantity, 0);
   const totalPrice = items.reduce(

@@ -1,12 +1,9 @@
 import './Navbar.css';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import logo from '../src/assets/logo.png';
 import { Link } from 'react-router-dom';
 import { Menu, Search, ShoppingCart, X } from 'lucide-react';
 
-const Navbar = () => {
-  const [open, setopen] = useState(false)
-  const toggle = () => setopen((pre) =>!pre)
   const Option = [{
     name:'Home',
     link:'/'
@@ -21,13 +18,20 @@ const Navbar = () => {
     link:'/shop'
   },{
     name:'Cart',
-    link:'/shop'
+    link:'/cart'
   }]
+const Navbar = () => {
+  const [open, setopen] = useState(false)
+  const toggle = () => {
+  setopen((pre) => !pre);
+};
+
+
   
   return (
     <header className="header">
       {open && <div className='overlay' >
-        <div className='menu'>
+        <div className='menu' onClick={(e)=>e.stopPropagation()}>
         <div className='innermenu'>
           <div className='upperbtn'>
         <div>MainMenu</div>
@@ -35,13 +39,13 @@ const Navbar = () => {
         </div>
       {Option.map((e)=>{
         return (
-          <>
-          <Link to={`${e.link}`} onClick={toggle}>
+          
+          <Link to={`${e.link}`} key={e.name} onClick={toggle}>
           <div className="option">
             {e.name}
           </div>
           </Link>
-          </>
+          
         )
       })}
         
@@ -57,7 +61,7 @@ const Navbar = () => {
             <Menu size={20} strokeWidth={2.5} />
           </button>
          
-          <img src={logo} alt="Evernest Logo" className="nav-logo" />
+          <img src={logo} loading='lazy' alt="Evernest Logo" className="nav-logo" />
           <h1 className="nav-title">EVERNEST</h1>
         
            
@@ -74,16 +78,11 @@ const Navbar = () => {
         </div>
 
         <div className="innernavdiv nav-right">
-         <Link to={'/shop'}>
-          <button className="icon-btn" aria-label="Search">
-            <Search size={20} strokeWidth={2.5} />
-          </button>
+         <Link to={'/shop'} className="icon-btn">
+            <Search  size={20} strokeWidth={2.5} />
           </Link>
-          <Link to={'/cart'}>            <button className="icon-btn" aria-label="Search">
+          <Link to={'/cart'} className="icon-btn">           
             <ShoppingCart size={20} strokeWidth={2.5} />
-           
-
-          </button>
            </Link>
         </div>
        

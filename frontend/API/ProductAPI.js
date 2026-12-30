@@ -15,7 +15,10 @@ export async function fetchNewArrivals() {
 
 
 
-export const arrangeProduct = async (type, PTR, pageParam = 1) => {
+export const arrangeProduct = async (type, PTR, pageParam ) => {
+  
+  
+  
   const URL =
     type === "all"
       ? "/api/v1/product?all=true"

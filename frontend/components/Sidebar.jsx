@@ -1,4 +1,4 @@
-
+import '../pages/Admin.css'
 import { NavLink,Link } from "react-router-dom";
 
 export default function Sidebar() {

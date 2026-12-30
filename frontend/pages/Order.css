@@ -1,23 +1,25 @@
-
-.ConfirmButtonBox{
+.ConfirmButtonBox {
   display: flex;
   align-items: center;
-  justify-content: start;
-  margin-top: 40px;
-  
+  justify-content: flex-start;
+  margin-top: 24px;
 }
+
 .ConfirmButtonBox button:hover {
   background-color: #705b39;
   padding: 20px 10px;
 }
+
 .order-success-wrapper {
   background-color: #f8f5ef;
   color: #162436;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  padding: 24px 16px 48px;
+  padding: 20px 14px 48px;
   min-height: 100vh;
   margin-top: 70px;
   box-sizing: border-box;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 .order-success-wrapper *,
@@ -29,51 +31,67 @@
 .order-success-container {
   max-width: 1080px;
   margin: 0 auto;
+  width: 100%;
 }
 
-/* Header Section */
+/* Header Section - Responsive Flex */
 .success-header-row {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.success-header-left {
+  flex: 1 1 auto;
+  min-width: 220px;
 }
 
 .success-badge-title {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: #705b39;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .check-icon {
   color: #705b39;
+  flex-shrink: 0;
 }
 
 .success-main-title {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  margin: 0 0 6px 0;
+  margin: 0;
 }
 
 .success-subtitle {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: #5b6777;
   margin: 0;
 }
 
-/* Continue Shopping Button */
+/* Confirm / Continue Shopping Button (Visible on all screens) */
+.success-header-right {
+  flex-shrink: 0;
+}
+
+.desktop-only {
+  display: block;
+}
+
 .continue-shopping-btn {
   background-color: #ffffff;
   border: 1px solid #d5cec0;
   color: #162436;
   font-size: 0.875rem;
-  font-weight: 500;
-  padding: 9px 18px;
+  font-weight: 600;
+  padding: 10px 20px;
   border-radius: 7px;
   cursor: pointer;
   transition: background-color 0.15s ease;
@@ -84,52 +102,36 @@
   background-color: #f5f2eb;
 }
 
-.desktop-only {
-  display: none;
-}
-
-.mobile-only-btn-wrapper {
-  display: block;
-  margin-bottom: 16px;
-}
-
-@media (min-width: 768px) {
-  .desktop-only {
-    display: block;
-  }
-  .mobile-only-btn-wrapper {
-    display: none;
-  }
-  .success-main-title {
-    font-size: 2rem;
-  }
-}
-
 /* Notice Banner */
 .notice-banner {
   background-color: #ffffff;
   border: 1px solid #e7e1d5;
   border-radius: 8px;
-  padding: 16px 20px;
-  font-size: 0.9rem;
+  padding: 14px 16px;
+  font-size: 0.875rem;
   color: #4b5563;
   line-height: 1.5;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 /* Main Content Grid */
 .order-content-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 16px;
   align-items: start;
 }
 
-@media (min-width: 1024px) {
-  .order-content-grid {
-    grid-template-columns: 1.45fr 1fr;
-    gap: 24px;
-  }
+/* Sidebar / Sticky Summary */
+.order-sidebar-column {
+  width: 100%;
+}
+
+.checkout-card.sticky-summary {
+  background-color: #ffffff;
+  border: 1px solid #e7e1d5;
+  border-radius: 10px;
+  padding: 18px;
 }
 
 /* Cards */
@@ -137,32 +139,28 @@
   background-color: #ffffff;
   border: 1px solid #e7e1d5;
   border-radius: 10px;
-  padding: 400px;
-  margin-top: 20px;
-}
-
-@media (min-width: 640px) {
-  .order-card {
-    padding: 24px;
-  }
+  padding: 16px;
+  margin-top: 0;
+  width: 100%;
 }
 
 /* Order Card Header */
 .order-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
 }
 
 .order-card-title {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
   margin: 0 0 4px 0;
 }
 
 .order-placed-date {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: #687382;
   margin: 0;
 }
@@ -170,7 +168,7 @@
 .order-received-tag {
   background-color: #f3efe6;
   color: #4b5563;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 500;
   padding: 4px 10px;
   border-radius: 20px;
@@ -181,7 +179,7 @@
 .order-divider {
   height: 1px;
   background-color: #ebe6dc;
-  margin: 16px 0;
+  margin: 14px 0;
 }
 
 /* Order Item Row */
@@ -189,21 +187,19 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 .order-item-info {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
+  flex: 1;
 }
 
-/* From Uiverse.io by Cornerstone-04 */ 
-
-
 .order-img-wrapper {
-  width: 70px;
-  height: 70px;
+  width: 64px;
+  height: 64px;
   min-width: 64px;
   border-radius: 8px;
   border: 1px solid #e5e0d5;
@@ -227,31 +223,33 @@
 }
 
 .order-item-name {
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   font-weight: 600;
   margin: 0 0 4px 0;
   line-height: 1.35;
+  word-break: break-word;
 }
 
 .order-item-variant {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: #5b6777;
   margin: 0 0 2px 0;
 }
 
 .order-item-qty {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: #687382;
   margin: 0;
 }
 
 .order-item-price {
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
-/* Sidebar / Summary Card */
+/* Sidebar / Summary Card Internals */
 .summary-card {
   display: flex;
   flex-direction: column;
@@ -262,13 +260,15 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  font-size: 0.9rem;
+  gap: 12px;
+  font-size: 0.875rem;
   color: #4b5563;
 }
 
 .breakdown-row span:last-child {
   font-weight: 500;
   color: #162436;
+  text-align: right;
 }
 
 .breakdown-subtext {
@@ -291,28 +291,100 @@
 }
 
 .total-label {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
 .total-amount {
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   font-weight: 700;
 }
 
 /* Address Card */
 .address-section-title {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  margin: 0 0 10px 0;
+  margin: 0 0 8px 0;
 }
 
 .address-content {
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   color: #4b5563;
   line-height: 1.5;
+  word-break: break-word;
 }
 
 .address-content p {
   margin: 0;
+}
+
+/* Small Mobile Adjustments (< 480px) */
+@media (max-width: 480px) {
+  .success-header-right {
+    width: 100%;
+  }
+
+  .continue-shopping-btn {
+    width: 100%;
+    text-align: center;
+    padding: 12px 16px;
+  }
+
+  .order-img-wrapper {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+  }
+}
+
+/* Tablet & Up (>= 640px) */
+@media (min-width: 640px) {
+  .order-success-wrapper {
+    padding: 24px 20px 48px;
+  }
+
+  .order-card,
+  .checkout-card.sticky-summary {
+    padding: 24px;
+  }
+
+  .order-img-wrapper {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+  }
+}
+
+/* Desktop (>= 768px) */
+@media (min-width: 768px) {
+  .success-main-title {
+    font-size: 2rem;
+  }
+
+  .notice-banner {
+    padding: 16px 20px;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+}
+
+/* Large Desktop Grid (>= 1024px) */
+@media (min-width: 1024px) {
+  .order-content-grid {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 24px;
+  }
+
+  /* Keep all mapped ProductOrder items stacked in the left column */
+  .order-content-grid > *:not(.order-sidebar-column) {
+    grid-column: 1;
+  }
+
+  /* Pin sidebar summary to the right column and start at row 1 */
+  .order-sidebar-column {
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    position: sticky;
+    top: 90px;
+  }
 }

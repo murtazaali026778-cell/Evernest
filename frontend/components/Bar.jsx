@@ -6,6 +6,10 @@ export default function CheckoutBar({
   go,
   subtotal
 }) {
+
+  console.log(
+  subtotal);
+  
   const navigate = useNavigate()
   let currency = "PKR"
   const formattedSubtotal = Number(subtotal).toFixed(2);

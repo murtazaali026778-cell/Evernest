@@ -1,18 +1,19 @@
 import  { useEffect, useState } from "react";
 import Product from "./Product";
+import { useInView} from 'react-intersection-observer'
 import { SortedProducts } from "../queryoptions/Queries";
 import Loader from "./loader";
-
+import '../pages/Travel.css'
 
 const ShopPage = ({ page, type,admin }) => {
-
+  const {inView,ref} = useInView()
   const [PTR, setPTR] = useState("");
 
   
   const HandleClick = (value) =>{
     setPTR(value)
   }
-    const {data,isPending,isError,error} = SortedProducts(PTR,type)
+    const {data,isPending,hasNextPage,fetchNextPage,isFetchingNextPage,isError,error} = SortedProducts(PTR,type)
     
     
   useEffect(() => {
@@ -22,6 +23,14 @@ const ShopPage = ({ page, type,admin }) => {
       behavior: "instant",
     });
   },[]);
+
+  useEffect(()=>{
+
+    
+    if (inView&&hasNextPage&&!isFetchingNextPage) {
+      fetchNextPage()
+    }
+  },[hasNextPage,inView,isFetchingNextPage,fetchNextPage])
 
 
 const Products = data?.pages.flatMap(
@@ -41,7 +50,7 @@ const Products = data?.pages.flatMap(
 
       <h1 className="collection-title">{page}</h1>
 
-      <p className="product-count">{Products?.length} Tumblers</p>
+      
 
       <div className="collection-filters"></div>
 
@@ -80,6 +89,8 @@ const Products = data?.pages.flatMap(
   className={Products?.length === 0? "nope" : "collection-products"}
 
       >
+        {console.log(Products)}
+        
       
   {isPending ? (
    <Loader />
@@ -89,6 +100,7 @@ const Products = data?.pages.flatMap(
     </div>
   ) : (
     Products.map((p) => (
+      
       <Product
         key={p.id}
         name={p.name}
@@ -99,10 +111,21 @@ const Products = data?.pages.flatMap(
       />
     ))
   )}
+ 
 
       {isError && error.message}
 
       </section>
+
+         {!isPending && Products.length > 0 && (
+        <div ref={ref} style={{ height: "20px", margin: "20px 0", textAlign: "center" }}>
+          {isFetchingNextPage
+            ? <Loader />
+            : hasNextPage
+            ? "Loading more..."
+            : "No more Products"}
+        </div>
+      )}
     </main>
   );
 };

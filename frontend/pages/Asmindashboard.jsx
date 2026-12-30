@@ -63,7 +63,7 @@ const Logouthandler = () =>{
   mutation.mutate({id:id,bool:bool, name:form.name, type:form.type,pic:form.pic,Token:form.Token, price:form.price, IsNewArrival:form.IsNewArrival },{
     onSuccess:()=>{
       alert(`Product ${text} successfully `)
-      navigate('//adminProducts')
+      navigate('/adminProducts')
     }
   })
    setOpen(true)

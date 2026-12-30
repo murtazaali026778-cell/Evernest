@@ -1,4 +1,4 @@
-
+import '../pages/Checkout.css'
 
 const Summary = ({Product}) => {
 

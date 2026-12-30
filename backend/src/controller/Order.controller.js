@@ -105,14 +105,18 @@ const Order = asyncHandler(async (req, res) => {
 
 
 const ReadOrders = asyncHandler(async (req, res) => {
-  console.log("I am here");
+  
   
   const { limit, page } = req.query;
-  const skip = (Number(page) - 1) * Number(limit);
+  
+
+  
+  const skip = (Number(page) - 1) *( Number(limit));
   const Orders = await OrderModel.find()
     .sort({ createdAt: -1 })
     .limit(Number(limit))
     .skip(skip);
+
 
   res.status(200).json({
     message: "Here are your Orders",

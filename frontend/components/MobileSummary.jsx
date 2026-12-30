@@ -1,13 +1,16 @@
 import React from 'react'
 
 const MobileSummary = ({Product}) => {
+
+ 
+  
   return (
   <>
   <div className="summary-breakdown">
                                {" "}
                 <div className="breakdown-row">
                                     <span>Subtotal</span>                 {" "}
-                  <span>PKR {Product.price}</span>               {" "}
+                  <span>PKR {Product.price ? Product.price : "manageable"}</span>               {" "}
                 </div>
                                {" "}
                 <div className="breakdown-row">
@@ -24,7 +27,7 @@ const MobileSummary = ({Product}) => {
                          {" "}
                 <span className="total-amount">
                                     PKR{" "}
-                  {Product.price + 300}              
+                  {Product?.price + 300}              
                    {" "}
                 </span>
                              {" "}

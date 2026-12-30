@@ -1,5 +1,5 @@
 
-import React from 'react'
+import '../pages/Checkout.css'
 import { Link } from 'react-router-dom'
 
 const EmptyCart = () => {

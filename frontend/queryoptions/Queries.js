@@ -16,8 +16,17 @@ export const SortedProducts = (PTR,type) =>{
   return useInfiniteQuery({
         queryKey:["ArrangedProducts",PTR,type],
         queryFn:({pageParam})=>arrangeProduct(type,PTR,pageParam),
+        initialPageParam:1,
         getNextPageParam:(last,all)=>{
-          return Array.isArray(last)&& last.length == 20 ? all.length + 1 : undefined
+          let Product = last.Product
+          
+          const data = all.map((e)=>e.Product)
+          if (Array.isArray(Product)&&Product.length>= 20 &&Array.isArray(data)) {
+           
+            return data.length+1
+          }
+          
+          return  undefined
         }
   })
 }
@@ -76,11 +85,18 @@ export const DeletewProduct = () =>{
 }
 
 export const ReadOrderQuery = (Token) =>{
-  return useQuery({
+  return useInfiniteQuery({
     queryKey:["Orders"],
     queryFn:({pageParam})=>readOrders(pageParam,Token),
-    getNextPageParam:(last,all)=>{
-          return Array.isArray(last)&& last.length == 20 ? all.length + 1 : undefined
+    initialPageParam:1,
+    getNextPageParam:(lastPage, allPages)=>{
+      
+         if (!lastPage || lastPage.length < 10) {
+      return undefined;
+    }
+
+    return allPages.length + 1;
+  
         }
   })
 }
@@ -102,3 +118,8 @@ export const LogoutQuery =  () =>{
     mutationFn:LogoutFunction
   })
 }
+
+
+
+
+// Orders

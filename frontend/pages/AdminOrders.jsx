@@ -1,32 +1,40 @@
 import { useContext, useEffect, useState } from 'react'
-
+import Loader from '../components/loader'
 import { DeletewOrder, queryUpdateOrder, ReadOrderQuery } from '../queryoptions/Queries'
 import { AuthMaincontext } from '../context/AuthContext'
+import { useInView} from 'react-intersection-observer'
 import OrderDetailsCard from '../components/Orders'
-import { Loader } from 'lucide-react'
+
 
 
 const AdminOrders = () => {
   const [Order, setOrder] = useState([])
-  const {data} = useContext(AuthMaincontext)
-  const Orders = ReadOrderQuery(data?.AccessToken)
+  const Token = useContext(AuthMaincontext)
+  const {data,hasNextPage,fetchNextPage,isPending,isFetchingNextPage} = ReadOrderQuery(Token?.data?.AccessToken)
+  const {ref,inView} = useInView()
   const updateOrderMutation = queryUpdateOrder()
   const deleteOrderMutation = DeletewOrder()
  
+  useEffect(()=>{
+  
+    if (hasNextPage&&inView) {
+      
+      
+      fetchNextPage()
+    }
+    
+  },[hasNextPage,inView,fetchNextPage])
 
   const Delete = (id) =>{
- 
      const payload = {
-      Token:data?.AccessToken,
+      Token:Token?.data?.AccessToken,
       id:id
     }
     const sure = confirm("Are you sure you want to Remove the data")
     if (sure) {
        deleteOrderMutation.mutate(payload,{
       onSuccess:()=>{
-        
         location.reload()
-        
       },
       onError:(e)=>{
         alert(e?.response?.message||e.message||"Some thing went wrong")
@@ -39,16 +47,17 @@ const AdminOrders = () => {
 
   }
   useEffect(()=>{
-    if (Array.isArray(Orders?.data?.Orders)) {
-      setOrder(Orders?.data?.Orders)
+   const info = data?.pages[0]
+    if (Array.isArray(info)) {
+      setOrder(info)
     }
     
-  },[Orders])
+  },[data])
 
   const Toggle = (id,status) =>{
-       if (status === 'Success') return;
+       if (status === 'complete') return;
       const payload = {
-      Token:data?.AccessToken,
+      Token:Token?.data?.AccessToken,
       id:id
     }
     const sure = confirm("Mark  as delivered")
@@ -69,16 +78,16 @@ const AdminOrders = () => {
 
 
 
-
-  if (Orders.isPending) {
+  
+  if (isPending) {
     return <Loader />
   }
-
   if (Order.length <1) {
-    return (<div className='nope'>No orders yet</div>)
+    return (<div style={{textAlign:"center",margin:"20px",}}>No orders yet</div>)
   }
   
   return (
+    <>
     <div className='flex  justify-around p-7 shrink-0 flex-wrap '>
      {Order.map((e)=>{
      
@@ -88,7 +97,7 @@ const AdminOrders = () => {
   items={e?.Products}
   address={e?.Information?.address}
   locality={e?.Information?.city}
-  shippingState={"Success"}
+  shippingState={e?.Shipping}
   key={e.id}
   currency={'PKR'}
   onToggleStatus={Toggle}
@@ -96,6 +105,14 @@ const AdminOrders = () => {
 />)
      })}
     </div>
+
+    <div style={{width:"100%",textAlign:"center",margin:"10px"}} ref={ref}>
+     
+     {isFetchingNextPage ? <Loader />: hasNextPage ? null : "No more Orders"}
+    </div>
+    </>
+
+
   )
 }
 

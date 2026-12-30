@@ -1,15 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 import './HeroSpotlight.css';
 
-import forza from '../src/assets/forza.png'
-import sport from '../src/assets/sports.png'
-import Tumbler from '../src/assets/Tumbler.png'
+import forza from '../src/assets/forza.webp'
+import sport from '../src/assets/sports.webp'
+import Tumbler from '../src/assets/Tumbler.webp'
 import { Link } from 'react-router-dom';
 
-
-export default function HeroSpotlight() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const slides = [
+const slides = [
   {
     id: 1,
     tag: 'SPOTLIGHT · FORZA',
@@ -48,6 +45,12 @@ export default function HeroSpotlight() {
   }
 ];
 
+
+export default function HeroSpotlight() {
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  
+
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
@@ -71,6 +74,7 @@ export default function HeroSpotlight() {
         <img
           src={currentSlide.image}
           alt={currentSlide.alt}
+          loading='eager'
           className="hero-bg-image"
         />
         <div className="hero-gradient-overlay"></div>
@@ -85,7 +89,7 @@ export default function HeroSpotlight() {
           </div>
 
           <h1 className="hero-title">{currentSlide.title}</h1>
-          <p className="hero-description">{currentSlide.description}</p>
+          <article className="hero-description">{currentSlide.description}</article>
 
           <div className="hero-actions">
             <Link to={currentSlide.Link}>

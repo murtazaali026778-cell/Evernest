@@ -60,12 +60,19 @@ export const DeleteOrderFuncction = async (data) => {
 };
 
 export const readOrders = async (pageParam = 1, Token) => {
-  const res = await axios.get(`/api/v1/readOrders?limit=20&page=${pageParam}`, {
+
+  const res = await axios.get(`/api/v1/readOrders?limit=10&page=${pageParam}`, {
     headers: {
       authorization: `Bearer ${Token}`,
     },
+    
+    
   });
-  return res.data;
+  
+  
+  
+  
+  return res.data.Orders;
 };
 
 export const UpdatedOrder = async (data) => {

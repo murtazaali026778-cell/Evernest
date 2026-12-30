@@ -7,19 +7,19 @@
   box-sizing: border-box;
   width: 100%;
   margin-top: 80px;
-  
 }
-.empty-cart-container{
-  padding: 80px;
 
+.empty-cart-container {
+  padding: 80px;
 }
-.error{
+
+.error {
   color: red;
   word-spacing: 10px;
   letter-spacing: 2px;
 }
 
-/* Mobile Screen (chote screens ke liye) */
+/* Mobile Screen */
 @media (max-width: 767px) {
   .empty-cart-container {
     width: 100%;
@@ -32,12 +32,12 @@
   }
 }
 
-/* Desktop / Big Screens (yahan se min-height: 100vh hata diya hai taake lamba space na aaye) */
+/* Desktop / Big Screens */
 @media (min-width: 768px) {
   .empty-cart-container {
     max-width: 800px;
     width: 100%;
-    padding: 68px 14px; /* Padding thodi kam kar di taake compact lage */
+    padding: 68px 14px;
     background-color: #FDFBF7;
     border: 1px dashed #D9CEBA;
     border-radius: 12px;
@@ -76,11 +76,7 @@
   background-color: #5c4a2f;
 }
 
-
-
-/*  Checkout with Preoduct */
-
-
+/* Checkout with Product */
 
 /* Page Background & Base Reset */
 .checkout-page-wrapper {
@@ -427,13 +423,25 @@
   background-color: #ffffff;
 }
 
-/* Order Summary Internal Elements */
+/* Order Summary Internal Elements (Fixed for multiple products on desktop) */
 .summary-product-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f2eee6;
+}
+
+.summary-product-row:first-child {
+  padding-top: 8px;
+}
+
+.summary-product-row:last-child {
+  border-bottom: none;
   margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ebe6dc;
 }
 
 .summary-product-info {
@@ -441,6 +449,7 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
+  flex: 1;
 }
 
 .summary-img-wrapper {
@@ -448,8 +457,12 @@
   width: 52px;
   height: 52px;
   min-width: 52px;
+  flex-shrink: 0;
   border-radius: 8px;
   border: 1px solid #e5e0d5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: #f9f8f6;
   padding: 4px;
 }
@@ -459,6 +472,8 @@
   height: 100%;
   object-fit: cover;
   border-radius: 4px;
+  display: block;
+
 }
 
 .summary-qty-badge {
@@ -491,6 +506,7 @@
   font-weight: 600;
   color: #162436;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Discount Input Row */

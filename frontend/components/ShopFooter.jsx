@@ -1,16 +1,13 @@
-import React from 'react';
-import facebook from '../src/assets/facebook.webp'
+
+
 import { Link } from 'react-router-dom';
-import insta from '../src/assets/insta.webp'
-import { 
-  Landmark, 
-  Truck, 
-  RotateCcw, 
-  MessageCircle, 
-  Droplets,
- 
-  
-} from 'lucide-react';
+
+import Landmark from 'lucide-react/dist/esm/icons/landmark';
+import Truck from 'lucide-react/dist/esm/icons/truck';
+import RotateCcw from 'lucide-react/dist/esm/icons/rotate-ccw';
+import MessageCircle from 'lucide-react/dist/esm/icons/message-circle';
+import Droplets from 'lucide-react/dist/esm/icons/droplets';
+
 import './Footer.css'
 export default function ShopFooter() {
   return (
@@ -60,9 +57,9 @@ export default function ShopFooter() {
               <Droplets size={22} color="#222" strokeWidth={1.75} aria-hidden="true" />
               <h2>EVERNEST</h2>
             </div>
-            <p className="brand-desc">
+            <article className="brand-desc">
               Premium insulated water bottles, stainless steel tumblers, and leakproof flasks in Pakistan &mdash; built to keep your drinks hot or cold all day.
-            </p>
+            </article>
             <div className="social-icons">
               <a 
                 href="https://instagram.com" 

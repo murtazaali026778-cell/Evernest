@@ -1,6 +1,7 @@
 
 import EmptyCart from "../components/EmptyCart";
 import "./Cart.css";
+import '../pages/Order.css'
 import Bar from "../components/Bar";
 import ProductOrder from "../components/ProductOrder";
 
@@ -11,21 +12,25 @@ const Cart = () => {
 
   const navigate = useNavigate()
   let Cart = JSON.parse(localStorage.getItem("Cart"));
-  if (!Cart) {
-     return (
-    <>
-      <EmptyCart />
-    </>
-  );
+   let subtotalArray
+   let  ids
+  
+  if (Array.isArray(Cart)) {
+      subtotalArray = Cart.map(e => e.price)
+     
+      
+        ids = Cart.map(e => e.id).join('-')
   }
-  let subtotalArray = Cart.map(e => e.price)
+ 
   let subtotall
-  const ids = Cart.map(e => e.id).join('-')
- if (Array.isArray(subtotalArray)&&subtotalArray.length > 1)  subtotall = Number(subtotalArray.reduce((pehla,dosra)=>pehla+dosra))
+
+ 
+ if (Array.isArray(subtotalArray)&&subtotalArray.length >=1)  subtotall = subtotalArray.reduce((pehla,dosra)=>pehla+dosra)
   const fn = () =>{
     navigate(`/checkout/${ids}`)
     
-
+  
+    
     
   }
   
@@ -40,7 +45,14 @@ const Cart = () => {
       </div>
     );
   }
+   return (
+    <>
+      <EmptyCart />
+    </>
+  );
  
 };
+
+  
 
 export default Cart;

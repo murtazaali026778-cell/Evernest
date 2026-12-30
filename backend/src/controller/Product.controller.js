@@ -56,10 +56,12 @@ if (
 
 const ReadProduct = asyncHandler(async (req, res) => {
   const { type, id, IsNewArrival, search, all,limit=20,page=1 } = req.query ?? {};
+  
+  
   let filter = {};
   let sort = {}
   let Product = {};
-  const skip = (Number(page)-1)*Number(limit)
+  const skip = (Number(page)-1)*(Number(limit)-10)
 if (all!= 'true') {
   if (id) filter.id = Number(id);
   if (IsNewArrival == 'true' ) filter.IsNewArrival = true;

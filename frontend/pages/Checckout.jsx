@@ -36,8 +36,14 @@ export default function Checkout() {
 
 
 const AllProductSumPrice = {
-  price: cart.reduce((pehla, dosra) => pehla + Number(dosra.price), 0)
+  price: cart.reduce((pehla, dosra) => pehla + Number(dosra.price), 0),
+  shipping:300
 };
+
+
+
+
+
 
   let ids = [];
 
@@ -46,7 +52,7 @@ const AllProductSumPrice = {
       Quantity: Number(e.Quantity),
       id: Number(e.id),
     }));
-    console.log('newArray',newArray);
+   
     
     ids.push(...newArray);
     
@@ -143,7 +149,7 @@ const AllProductSumPrice = {
               </span>
                                            {" "}
               <span className="mobile-toggle-price">
-                              {"PKR " + data?.Product[0]?.price}           
+                              {bool ? "PKR " + data?.Product[0]?.price  : "PKR"+AllProductSumPrice.price}          
                  {" "}
               </span>
                          {" "}
@@ -186,10 +192,10 @@ const AllProductSumPrice = {
                     <img
                       src={e.pic}
                       alt="Skmei 2271 Dual Time Watch"
-                      className="summary-img"
+                      className="summary-img "
                     />
                                        {" "}
-                    <span className="summary-qty-badge">1</span>               
+                    <span className="summary-qty-badge">{e.Quantity}</span>               
                      {" "}
                   </div>
                                    {" "}
@@ -573,12 +579,14 @@ const AllProductSumPrice = {
                 </span>
                              {" "}
               </div>):(Array.isArray(cart)&&cart.map((e)=>{
+                
+                
+                
                 return (<div className="summary-product-row">
                                {" "}
                 <div className="summary-product-info">
                                    {" "}
-                  <div className="summary-img-wrapper">
-                                       {" "}
+                  <div className="summary-img-wrapper">          {" "}
                     <img
                       src={e.pic}
                       alt="Skmei 2271 Dual Time Watch"
@@ -586,7 +594,7 @@ const AllProductSumPrice = {
                     />
                                        {" "}
                     <span className="summary-qty-badge">{e.Quantity}</span>       
-                             {" "}
+                             
                   </div>
                                    {" "}
                   <span className="summary-product-title">

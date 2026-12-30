@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import {  useEffect, useState } from 'react';
 import {
   Plus,
   Minus,
@@ -7,70 +7,8 @@ import {
   Truck,
   RotateCcw,
   MessageCircle,
-  Loader,
+ 
 } from 'lucide-react';
-
-
-import './Bought.css';
-
-import {  useNavigate, useParams } from 'react-router-dom';
-import NotificationPro from '../components/Notification';
-import { getSpecificProduct } from '../queryoptions/Queries';
-
-
-const Bought = () => {
-  const [Count, setCount] = useState(1);
-  const [Open, setOpen] = useState(false )
-  const {id} = useParams()
-  const parsed = JSON.parse(localStorage.getItem('Cart'))
-
-
-const { data, isError, isPending ,error} = getSpecificProduct(id);
-const navigate = useNavigate()
-
-  
-  function CountSaver(){
-    const StringifyQuantity = JSON.stringify(Count)
-    localStorage.setItem("count",StringifyQuantity)
-    navigate(`/checkout/${id}`)
-  }
-
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'instant',
-    });
-  }, []);
-const addObjectForShop = () => {
-  let cart = [];
-
-  
-  try {
-    
-    
-    if (Array.isArray(parsed)) cart = parsed;
-  } catch (error) {
-    console.error('Failed to parse cart from localStorage:', error);
-  }
-
-  
-  const existingItemIndex = cart.findIndex((item) => item.id === id);
-
-  if (existingItemIndex > -1) {
-    cart[existingItemIndex].quantity += Count;
-  } else {
-    cart.push({  id,Quantity: Count,pic:data?.Product[0]?.pic,name:data?.Product[0]?.name, price:data?.Product[0]?.price });
-  }
-
-  localStorage.setItem('Cart', JSON.stringify(cart));
-
-    setOpen(true);
-    setTimeout(() => {
-      setOpen(false);
-    }, 3000);
-  
-};
 
 
   const trustBadges = [
@@ -96,7 +34,73 @@ const addObjectForShop = () => {
       icon: <MessageCircle className="badge-icon" />,
     },
   ];
-     if(isPending) return <Loader />
+import './Bought.css';
+
+import {  useNavigate, useParams } from 'react-router-dom';
+import NotificationPro from '../components/Notification';
+import { getSpecificProduct } from '../queryoptions/Queries';
+import Loader from '../components/loader';
+
+
+const Bought = () => {
+  const [Count, setCount] = useState(1);
+  const [Open, setOpen] = useState(false )
+  const {id} = useParams()
+  const parsed = JSON.parse(localStorage.getItem('Cart'))
+
+
+const { data, isError, isPending ,error} = getSpecificProduct(id);
+const navigate = useNavigate()
+
+  
+  function CountSaver(){
+    const StringifyQuantity = JSON.stringify(Count)
+    localStorage.setItem("count",StringifyQuantity)
+    navigate(`/checkout/${id}`)
+  }
+
+     useEffect(() => {
+    if (!open) return;
+    const timer = setTimeout(() => setOpen(false), 3000);
+    return () => clearTimeout(timer);
+  }, [open]);
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
+  }, [id]);
+const addObjectForShop = () => {
+  let cart = [];
+
+  
+  try {
+    
+    if (Array.isArray(parsed)) cart = parsed;
+  } catch (error) {
+    console.error('Failed to parse cart from localStorage:', error);
+  }
+  const existingItemIndex = cart.findIndex((item) => item.id === id);
+
+  if (existingItemIndex > -1) {
+    cart[existingItemIndex].quantity += Count;
+  } else {
+    cart.push({  id,Quantity: Count,pic:data?.Product[0]?.pic,name:data?.Product[0]?.name, price:data?.Product[0]?.price });
+  }
+  
+  
+  localStorage.setItem('Cart', JSON.stringify(cart));
+
+    setOpen(true);
+  
+  
+};
+if (isPending) {
+  return <Loader />
+}
+
+   
   return (
 
     <div className="product-page">
@@ -141,7 +145,7 @@ const addObjectForShop = () => {
                     className="qty-btn"
                     aria-label="Decrease quantity"
                   >
-                    <Minus className="w-3.5 h-3.5" />
+                <Minus />
                   </button>
                   <span className="qty-value">{Count}</span>
                   <button
@@ -150,12 +154,13 @@ const addObjectForShop = () => {
                     className="qty-btn"
                     aria-label="Increase quantity"
                   >
-                    <Plus className="w-3.5 h-3.5" />
+                 <Plus />
+                 
                   </button>
                 </div>
 
-                <button type="button" className="add-to-cart-btn" onClick={addObjectForShop}>
-                  <ShoppingCart className="w-4 h-4" />
+                <button type="button" className="add-to-cart-btn text-black" onClick={addObjectForShop}>
+                  <ShoppingCart className="w-4 h-4"  color='#fff'/>
                   <span>Add to cart</span>
                 </button>
               </div>

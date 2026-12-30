@@ -42,10 +42,10 @@ const OrderComponentt = ({ProductPrice,Product}) => {
           We have your order and the stock is held for you. Pay the courier in cash when it arrives — Click Confirm to order
         </div>
 
-        {/* Main Content Grid */}
+       
         <div className="order-content-grid">
           
-          {/* Left Column: Order Items */}
+        
           {Array.isArray(Product)&&Product.map((e)=>{
             return <ProductOrder Id={e.id} Name={e.name} Pic={e.pic} key={e.id} Quantity={e.quantity} Price={e.price} Product={'order'}/>
           })}

@@ -18,7 +18,7 @@ let cart = [];
   }
 
   const ProductId = Number(ids[0])
-  const {data,isError,error,isPending} = getSpecificProduct(ProductId,bool)
+  const {data,isError,error} = getSpecificProduct(ProductId,bool)
 
   
  const ProductPriceSum = {
@@ -26,7 +26,7 @@ let cart = [];
 
 };
   if (isError) {
-    return(<p>{error}</p>)
+    return(<p>{error.message}</p>)
   }
  
   if(bool){

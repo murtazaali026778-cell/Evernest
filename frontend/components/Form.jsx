@@ -1,5 +1,6 @@
 import logo from '../src/assets/logo.png';
 import { Link } from "react-router-dom";
+import '../pages/Signup.css'
 import { useState } from "react";
 const Form = ({handler,setdata,usedFor,mutation,Forward,error,link,data}) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -10,7 +11,8 @@ const Form = ({handler,setdata,usedFor,mutation,Forward,error,link,data}) => {
       <section className="signup-card">
 
         <div className="brand">
-          <div className="brand-icon"><img src={logo}  /></div>
+          <div className="brand-icon">
+            <img src={logo} fetchPriority='high' /></div>
           <span>Evernest</span>
         </div>
 
@@ -60,7 +62,7 @@ const Form = ({handler,setdata,usedFor,mutation,Forward,error,link,data}) => {
               </button>
             </div>
           </div>
-            <p className="error">{mutation.isError && error}</p>
+            <p className="error text-red-500">{mutation.isError && error}</p>
           <button disabled={mutation.isPending} type="submit" className="signup-button">
           {mutation.isPending ? "Loading..." : <>Enter account <span>→</span></> }  
           </button>

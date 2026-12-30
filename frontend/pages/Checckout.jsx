@@ -19,6 +19,8 @@ export default function Checkout() {
   
     const { data, error, isError, isPending } = getSpecificProduct(checkout,bool);
   const navigate = useNavigate();
+  const JSONEDObj = localStorage.getItem("Cart")
+  const Items = JSONEDObj ? JSON.parse(JSONEDObj) : []
   const mutation = SubmitFormData();
   const [formData, setformData] = useState({
     first_name: "",

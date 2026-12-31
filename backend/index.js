@@ -3,7 +3,7 @@ import { db } from "./src/db/connect.db.js";
 
 
 
-let Port = process.env.PORT
+let Port = process.env.PORT||4000
 db().then(()=>{
   app.listen(Port,()=>{
   console.log(`Server is listening on Port ${Port}`);

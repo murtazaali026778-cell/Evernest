@@ -532,7 +532,7 @@ const AllProductSumPrice = {
                 disabled={mutation.isPending}
                 className="complete-order-btn"
               >
-                                Complete order              {" "}
+                       {mutation.isPending ? "Submitting..." : "Complete order"}                       {" "}
               </button>
                            {" "}
               <p className="submit-note">

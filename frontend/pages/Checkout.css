@@ -451,6 +451,9 @@
   min-width: 0;
   flex: 1;
 }
+.complete-order-btn:disabled{
+  opacity: 0.3;
+}
 
 .summary-img-wrapper {
   position: relative;

@@ -145,7 +145,7 @@ if (isPending) {
                     className="qty-btn"
                     aria-label="Decrease quantity"
                   >
-                <Minus />
+                    <Minus  color='#000'/>
                   </button>
                   <span className="qty-value">{Count}</span>
                   <button
@@ -154,8 +154,7 @@ if (isPending) {
                     className="qty-btn"
                     aria-label="Increase quantity"
                   >
-                 <Plus />
-                 
+                    <Plus color='#000' />
                   </button>
                 </div>
 

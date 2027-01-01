@@ -30,7 +30,7 @@ const Order = asyncHandler(async (req, res) => {
       });
      
     }
-     ProductIds.push(ProductId.id);
+     ProductIds.push(Number(ProductId.id));
   }
   
   

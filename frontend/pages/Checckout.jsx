@@ -19,6 +19,8 @@ export default function Checkout() {
   
     const { data,  isPending } = getSpecificProduct(checkout,bool);
   const navigate = useNavigate();
+  const JSONEDObj = localStorage.getItem("Cart")
+  const Items = JSONEDObj ? JSON.parse(JSONEDObj) : []
   const mutation = SubmitFormData();
   const [formData, setformData] = useState({
     first_name: "",
@@ -82,7 +84,7 @@ const AllProductSumPrice = {
     }
   const HandleSubmit = (e) => {
     e.preventDefault();
-    console.log('Payload',payload);
+   
     
     mutation.mutate(payload);
 
@@ -148,7 +150,7 @@ const AllProductSumPrice = {
                               {bool ? "PKR " + data?.Product[0]?.price  : "PKR"+AllProductSumPrice.price}          
                  {" "}
               </span>
-                         {" "}
+                         {" "}{console.log("Data",mutation.data)}
             </summary>
                        {" "}
             <div className="mobile-summary-content">

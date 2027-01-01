@@ -78,7 +78,7 @@ const Order = asyncHandler(async (req, res) => {
   for (const data in Information) {
     if (data != undefined) StoreInformation[data] = Information[data];
   }
-  console.log(`StoredInformation:${StoreInformation}`);
+  
   
   const ProductOrder = await OrderModel.create({
     id: Date.now(),
@@ -97,7 +97,7 @@ const Order = asyncHandler(async (req, res) => {
   return res.status(200).json({
     message: "Order is Registered",
     ProductOrder,
-
+  success: true
   });
 });
 

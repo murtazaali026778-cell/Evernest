@@ -87,7 +87,7 @@ const AllProductSumPrice = {
    
     
     mutation.mutate(payload);
-
+      console.log(mutation.status,mutation.isSuccess);
     if (mutation.isSuccess || mutation.status === 200) {
          navigate(`/order/${checkout}`);
     }

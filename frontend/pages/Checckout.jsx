@@ -152,7 +152,7 @@ const AllProductSumPrice = {
                               {bool ? "PKR " + data?.Product[0]?.price  : "PKR"+AllProductSumPrice.price}          
                  {" "}
               </span>
-                         {" "}{console.log("Data",data)}
+                         {" "}{console.log("Data",mutation.data)}
             </summary>
                        {" "}
             <div className="mobile-summary-content">

@@ -1,4 +1,4 @@
-import './offline.css'
+import './Offline.css'
 
 export default function OfflineBanner() {
   return (

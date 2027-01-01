@@ -10,7 +10,7 @@ import OrderDetailsCard from '../components/Orders'
 const AdminOrders = () => {
   const [Order, setOrder] = useState([])
   const Token = useContext(AuthMaincontext)
-  const {data,hasNextPage,fetchNextPage,isPending,isFetchingNextPage} = ReadOrderQuery(Token?.data?.AccessToken)
+  const {data,hasNextPage,isError,fetchNextPage,isPending,error,isFetchingNextPage} = ReadOrderQuery(Token?.data?.AccessToken)
   const {ref,inView} = useInView()
   const updateOrderMutation = queryUpdateOrder()
   const deleteOrderMutation = DeletewOrder()
@@ -85,12 +85,16 @@ const AdminOrders = () => {
   if (Order.length <1) {
     return (<div style={{textAlign:"center",margin:"20px",}}>No orders yet</div>)
   }
+
+  if (isError) {
+       <div className='p-2 text-red text-2xl text-center '> {error?.response?.data?.message || error?.message || "Something went wrong"}</div>
+      }
   
   return (
     <>
     <div className='flex  justify-around p-7 shrink-0 flex-wrap '>
      {Order.map((e)=>{
-     
+      
       return (<OrderDetailsCard
   orderId={e.id}
   customerName={e?.Information?.name}
@@ -108,7 +112,7 @@ const AdminOrders = () => {
 
     <div style={{width:"100%",textAlign:"center",margin:"10px"}} ref={ref}>
      
-     {isFetchingNextPage ? <Loader />: hasNextPage ? null : "No more Orders"}
+     {isFetchingNextPage&&!isError ? <Loader />: hasNextPage ? null : "No more Orders"}
     </div>
     </>
 

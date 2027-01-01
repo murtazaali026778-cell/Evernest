@@ -7,7 +7,7 @@ export default defineConfig({
     proxy:{
       '/api':{
         changeOrigin:true,
-        target:"http://localhost:3000"
+        target:"https://prolific-darkseagreen-owl-25.hostingersite.com/"
       }
     }
   },

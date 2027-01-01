@@ -10,7 +10,7 @@ const AuthContextProvider = ({children }) => {
   const loction = useLocation()
 
   const {data,isError,isPending} = refreshQuery()
-  console.log(status);
+
   
   if (isError && !isPending && loction.pathname !== '/login'&&navigator.onLine) {
    return <Navigate to={'/login'} />

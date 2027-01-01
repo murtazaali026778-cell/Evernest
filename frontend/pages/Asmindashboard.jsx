@@ -30,6 +30,7 @@ const Logouthandler = () =>{
         alert("Logout Failed")
       },
       onSuccess:()=>{
+        navigate('/login')
          location.reload()
        
        
@@ -109,20 +110,7 @@ const Logouthandler = () =>{
       <main className="main-content">
       
 
-        {/* <section className="stats">
-          <div className="stat-card">
-            <span>Total Products</span>
-            <h2>24</h2>
-          </div>
-          <div className="stat-card">
-            <span>Tumblers</span>
-            <h2>14</h2>
-          </div>
-          <div className="stat-card">
-            <span>Mugs</span>
-            <h2>10</h2>
-          </div>
-        </section> */}
+       
 
         <ProductForm form={form} logout={Logouthandler} setForm={setform} handler={handler} id={bool} />
     

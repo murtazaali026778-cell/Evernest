@@ -17,7 +17,9 @@ cloudinary.config({
 })
 app.use(express.urlencoded({extended:true}))
 app.use(cookieParser())
-app.use(cors())
+app.use(cors({
+  origin:"https://evernest-gqqxm6dh2-murtazaali026778-cells-projects.vercel.app/"
+}))
 app.use(express.static('public'))
 
 export {app}

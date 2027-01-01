@@ -17,7 +17,7 @@ export default function Checkout() {
   const bool = ArrayOfIds.length === 1
   const Quantity = JSON.parse(localStorage.getItem("count")) ;
   
-    const { data, error, isError, isPending } = getSpecificProduct(checkout,bool);
+    const { data,  isPending } = getSpecificProduct(checkout,bool);
   const navigate = useNavigate();
   const mutation = SubmitFormData();
   const [formData, setformData] = useState({
@@ -107,9 +107,7 @@ const AllProductSumPrice = {
   // if (isPending) {
   //   return <Loader />;
   // }
-  if (isError) {
-    return <p>{error.message}</p>;
-  }
+ 
   if (isPending && bool) {
     return(<Loader />)
   }
@@ -517,7 +515,7 @@ const AllProductSumPrice = {
               </div>
                          {" "}
             </section>
-                        {/* Submit Action */}           {" "}
+                        {console.log(mutation.data)}       {" "}
             <div className="submit-section">
                            {" "}
               <p className="error">

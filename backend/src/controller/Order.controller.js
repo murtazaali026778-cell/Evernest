@@ -6,8 +6,6 @@ import { ProductModel } from "../model/Product.moodel.js";
 const Order = asyncHandler(async (req, res) => {
   const { Information, id } = req.body;
   
-  
-  
   if (!Array.isArray(id) || id.length === 0) {
     return res.status(400).json({
       message: "Give Product ids",
@@ -70,10 +68,6 @@ const Order = asyncHandler(async (req, res) => {
     });
   }
  
-  
-
-
-
   let StoreInformation = {};
   for (const data in Information) {
     if (data != undefined) StoreInformation[data] = Information[data];
@@ -96,8 +90,8 @@ const Order = asyncHandler(async (req, res) => {
   }
   return res.status(200).json({
     message: "Order is Registered",
-      success: true,
-    
+    ProductOrder,
+    success:true
   });
 });
 

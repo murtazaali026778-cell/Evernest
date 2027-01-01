@@ -84,7 +84,7 @@ const AllProductSumPrice = {
     }
   const HandleSubmit = (e) => {
     e.preventDefault();
-    console.log('Payload',payload);
+   
     
     mutation.mutate(payload, {
       onSuccess: () => {
@@ -152,7 +152,7 @@ const AllProductSumPrice = {
                               {bool ? "PKR " + data?.Product[0]?.price  : "PKR"+AllProductSumPrice.price}          
                  {" "}
               </span>
-                         {" "}
+                         {" "}{console.log("Data",data)}
             </summary>
                        {" "}
             <div className="mobile-summary-content">

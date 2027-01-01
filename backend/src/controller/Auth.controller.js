@@ -112,12 +112,12 @@ const AuthLogin = asyncHandler(async(req,res)=>{
     })
     }
 
-      return res.cookie('RefreshToken', RefreshToken, {
-    httpOnly: true,  
-    secure: true,    
-    sameSite: 'lax', 
-    maxAge:15 * 24 * 60 * 60 * 1000
-  }).status(200).json({
+    res.clearCookie("RefreshToken", {
+  httpOnly: true,
+  secure: true,
+  sameSite: "lax",
+  path: "/",
+}).status(200).json({
       message:"Owner Confirmed successfully",
         AccessToken,
       

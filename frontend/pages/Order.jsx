@@ -4,8 +4,17 @@ import './Order.css'
 import { getSpecificProduct } from '../queryoptions/Queries'
 import OrderComponentt from '../components/OrderComponentt'
 
+import { useEffect } from 'react'
+
 
 const Order = () => {
+   useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: 'instant',
+    });
+  }, []);
     
     const {item} = useParams()
     const ids =item ? item.split('-') : []

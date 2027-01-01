@@ -84,11 +84,11 @@ const AllProductSumPrice = {
     e.preventDefault();
     console.log('Payload',payload);
     
-    mutation.mutate(payload, {
-      onSuccess: () => {
-        navigate(`/order/${checkout}`);
-      },
-    });
+    mutation.mutate(payload);
+
+    if (mutation.isSuccess || mutation.status === 200) {
+         navigate(`/order/${checkout}`);
+    }
   };
    
     

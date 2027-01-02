@@ -82,13 +82,19 @@ const AllProductSumPrice = {
     }
   const HandleSubmit = (e) => {
     e.preventDefault();
-    console.log('Payload',payload);
     
-    mutation.mutate(payload);
+    
+    mutation.mutate(payload,{
+      onSuccess:()=>{
+        navigate(`/order/${checkout}`)
+      },
+      onError:(e)=>{
+        console.log(e,e.message,e?.response?.data);
+        alert(e.message)
+      }
+    });
 
-    if (mutation.isSuccess || mutation.status === 200) {
-         navigate(`/order/${checkout}`);
-    }
+    
   };
    
     

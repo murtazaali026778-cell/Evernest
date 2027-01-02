@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom'
 import './Order.css'
 import { getSpecificProduct } from '../queryoptions/Queries'
 import OrderComponentt from '../components/OrderComponentt'
-
+import Loader from '../components/loader'
 import { useEffect } from 'react'
 
 
@@ -27,7 +27,7 @@ let cart = [];
   }
 
   const ProductId = Number(ids[0])
-  const {data,isError,error} = getSpecificProduct(ProductId,bool)
+  const {data,isError,isPending,error} = getSpecificProduct(ProductId,bool)
 
   
  const ProductPriceSum = {
@@ -39,9 +39,15 @@ let cart = [];
   }
  
   if(bool){
- return(   <OrderComponentt ProductPrice={data?.Product[0]} Product={data?.Product}/>)
+ return( 
+  <>
+  {isPending && <Loader />}
+    <OrderComponentt ProductPrice={data?.Product[0]} Product={data?.Product}/>
+    </>
+  )
   } else {
    return (<>
+     {isPending && <Loader />}
   <OrderComponentt ProductPrice={ProductPriceSum} Product={cart}/>
    
    </>)

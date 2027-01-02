@@ -67,7 +67,11 @@ export const refreshQuery = () =>{
 export const SubmitFormData = () =>{
   
   return useMutation({
-    mutationFn :  HandleDatafromForm
+    mutationFn :  HandleDatafromForm,
+    onError:(res)=>{
+      console.log(res?.data?.message);
+      
+    }
   })
 }
 

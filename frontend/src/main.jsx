@@ -18,7 +18,7 @@ createRoot(document.getElementById('root')).render(
     <App />
     
     </BrowserRouter>
-    <TanStackDevtools initialIsOpen={false}/>
+    
     </QueryClientProvider>
   </StrictMode>,
 )

@@ -6,9 +6,7 @@ export const HandleDatafromForm = async(payload) =>{
 
   
  const res =  await axios.post('/api/v1/order',payload)
- if (!res.ok) {
-  throw new Error(res.data.message|| "Something went wrong")
-  
- }
+  console.log('ORDER_RES:', res.status, res.data);
+
  return res.data
 } 
